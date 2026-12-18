@@ -1,16 +1,16 @@
-# Gastrointestinal Physiology | Medical Education Project
+<h1 align="center">Gastrointestinal Physiology | Medical Education Project</h1>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Field-Medical_Education-1565C0?style=for-the-badge](https://img.shields.io/badge/Field-Medical_Education-1565C0?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Subject-Gastrointestinal_Physiology-00897B?style=for-the-badge](https://img.shields.io/badge/Subject-Gastrointestinal_Physiology-00897B?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Status-Actively_Expanding-7B61FF?style=for-the-badge](https://img.shields.io/badge/Status-Actively_Expanding-7B61FF?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Field-Medical_Education-1565C0?style=for-the-badge" alt="Field: Medical Education" />
+  <img src="https://img.shields.io/badge/Subject-Gastrointestinal_Physiology-00897B?style=for-the-badge" alt="Subject: Gastrointestinal Physiology" />
+  <img src="https://img.shields.io/badge/Status-Actively_Expanding-7B61FF?style=for-the-badge" alt="Status: Actively Expanding" />
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/)">
-&#x20;   \<strong>EXPLORE THE LIVE EDUCATIONAL PORTAL →\</strong>
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/">
+    <strong>EXPLORE THE LIVE EDUCATIONAL PORTAL →</strong>
+  </a>
+</p>
 
 ---
 
@@ -18,9 +18,9 @@
 
 An independent medical education project dedicated to developing comprehensive, structured, and interactive learning resources in gastrointestinal physiology.
 
-The project aims to bring together academic textbooks, university lecture materials, examination resources, and interactive learning tools within a unified digital platform.
+The project aims to bring together academic textbooks, university lecture materials, examination resources, and interactive learning tools within a unified digital platform. Its primary focus is to make complex physiological concepts easier to understand, review, and master through well-organized educational content.
 
-Its primary focus is to make complex physiological concepts easier to understand, review, and master through well-organized educational content.
+---
 
 ## Current Project
 
@@ -29,7 +29,6 @@ Its primary focus is to make complex physiological concepts easier to understand
 The first published section of this project is an interactive educational portal developed for gastrointestinal physiology.
 
 **Current features:**
-
 - Six comprehensive thematic modules.
 - Bilingual Persian and English educational content.
 - Structured lecture notes and high-yield summaries.
@@ -39,9 +38,8 @@ The first published section of this project is an interactive educational portal
 - Search, interactive navigation, and reading progress tracking.
 - Light and dark reading modes.
 
-**Instructor:** Dr. Hossein Miladi Gorji
-
-**Institution:** Semnan University of Medical Sciences
+- **Instructor:** Dr. Hossein Miladi Gorji
+- **Institution:** Semnan University of Medical Sciences
 
 ### Live Website
 
@@ -54,26 +52,20 @@ The first published section of this project is an interactive educational portal
 The project is designed to expand beyond a single university course and gradually incorporate major medical physiology references and examination-oriented resources.
 
 ### 1. Textbook-Based Learning
-
 Planned educational sections based on:
-
-- **Guyton & Hall:** Textbook of Medical Physiology
-- **Berne & Levy:** Physiology
-- **Ganong:** Review of Medical Physiology
+- *Guyton & Hall: Textbook of Medical Physiology*
+- *Berne & Levy: Physiology*
+- *Ganong: Review of Medical Physiology*
 
 ### 2. Basic Sciences Examination Preparation
-
 A dedicated section for gastrointestinal physiology in the Medical Basic Sciences Examination, including:
-
 - Comprehensive examination-oriented notes.
 - High-yield concepts and summaries.
 - Topic-based practice questions.
 - Integrated review materials.
 
 ### 3. Platform Development
-
 Future improvements may include:
-
 - Expanded interactive question banks.
 - More comprehensive bilingual resources.
 - Improved learning and assessment tools.
@@ -92,14 +84,16 @@ Future improvements may include:
 
 ## Project Maintainer
 
-**Shayan Zahmatkesh**
-
-Medical Student | Medical Education | Digital Learning
-
-GitHub: [@shayanzahmatkesh](https://github.com/shayanzahmatkesh)
+**Shayan Zahmatkesh**  
+Medical Student | Medical Education | Digital Learning  
+GitHub: [@shayanzahmatkesh](https://github.com/shayanzahmatkesh)  
+Telegram: [@shayanzahmatkesh](https://t.me/shayanzahmatkesh)
 
 ---
 
-\<p align="center">   \<strong>Building better ways to learn medical physiology.\</strong> \</p>
-
-\<p align="center">   \<sub>An independent educational project — continuously evolving.\</sub> \</p>
+<p align="center">
+  <strong>Building better ways to learn medical physiology.</strong>
+</p>
+<p align="center">
+  <sub>An independent educational project — continuously evolving.</sub>
+</p>
