@@ -1,16 +1,16 @@
 # Gastrointestinal Physiology | Interactive Educational Portal
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Medical_Education-GI_Physiology-0A7EA4?style=for-the-badge](https://img.shields.io/badge/Medical_Education-GI_Physiology-0A7EA4?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Content-Bilingual-16A085?style=for-the-badge](https://img.shields.io/badge/Content-Bilingual-16A085?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Platform-Web_Based-6C63FF?style=for-the-badge](https://img.shields.io/badge/Platform-Web_Based-6C63FF?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Medical_Education-GI_Physiology-0A7EA4?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Content-Bilingual-16A085?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Platform-Web_Based-6C63FF?style=for-the-badge" />
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/)">
-&#x20;   \<strong>🌐 OPEN THE LIVE EDUCATIONAL PORTAL\</strong>
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/">
+    <strong>🌐 OPEN THE LIVE EDUCATIONAL PORTAL</strong>
+  </a>
+</p>
 
 ---
 
@@ -74,14 +74,18 @@ Each question includes explanatory feedback and a direct reference to the corres
 
 The educational platform is publicly accessible through GitHub Pages:
 
-\<p align="center">   \<a href="[https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/)">     \<strong>Visit Gastrointestinal Physiology Portal →\</strong>   \</a> \</p>
+<p align="center">
+  <a href="https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/">
+    <strong>Visit Gastrointestinal Physiology Portal →</strong>
+  </a>
+</p>
 
 ---
 
-\<p align="center">
-&#x20; Developed for medical education and collaborative learning.
-\</p>
+<p align="center">
+  Developed for medical education and collaborative learning.
+</p>
 
-\<p align="center">
-&#x20; \<sub>Gastrointestinal Physiology | Semnan University of Medical Sciences\</sub>
-\</p>
+<p align="center">
+  <sub>Gastrointestinal Physiology | Semnan University of Medical Sciences</sub>
+</p>
