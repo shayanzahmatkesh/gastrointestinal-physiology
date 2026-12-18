@@ -1,91 +1,105 @@
-# Gastrointestinal Physiology | Interactive Educational Portal
+# Gastrointestinal Physiology | Medical Education Project
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Medical_Education-GI_Physiology-0A7EA4?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Content-Bilingual-16A085?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Platform-Web_Based-6C63FF?style=for-the-badge" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Field-Medical_Education-1565C0?style=for-the-badge](https://img.shields.io/badge/Field-Medical_Education-1565C0?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Subject-Gastrointestinal_Physiology-00897B?style=for-the-badge](https://img.shields.io/badge/Subject-Gastrointestinal_Physiology-00897B?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Status-Actively_Expanding-7B61FF?style=for-the-badge](https://img.shields.io/badge/Status-Actively_Expanding-7B61FF?style=for-the-badge)" />
+\</p>
 
-<p align="center">
-  <a href="https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/">
-    <strong>🌐 OPEN THE LIVE EDUCATIONAL PORTAL</strong>
-  </a>
-</p>
+\<p align="center">
+&#x20; \<a href="[https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/)">
+&#x20;   \<strong>EXPLORE THE LIVE EDUCATIONAL PORTAL →\</strong>
+&#x20; \</a>
+\</p>
 
 ---
 
-## About the Project
+## Overview
 
-The **Gastrointestinal Physiology Portal** is a comprehensive, bilingual (Persian–English) educational resource developed for medical students at Semnan University of Medical Sciences.
+An independent medical education project dedicated to developing comprehensive, structured, and interactive learning resources in gastrointestinal physiology.
 
-Designed to support both in-depth learning and exam preparation, the platform brings lecture notes, structured summaries, interactive assessments, and integrated study tools together in one accessible environment.
+The project aims to bring together academic textbooks, university lecture materials, examination resources, and interactive learning tools within a unified digital platform.
 
-**Course Instructor:** Dr. Hossein Miladi Gorji
+Its primary focus is to make complex physiological concepts easier to understand, review, and master through well-organized educational content.
+
+## Current Project
+
+### Gastrointestinal Physiology — Dr. Hossein Miladi Gorji
+
+The first published section of this project is an interactive educational portal developed for gastrointestinal physiology.
+
+**Current features:**
+
+- Six comprehensive thematic modules.
+- Bilingual Persian and English educational content.
+- Structured lecture notes and high-yield summaries.
+- Interactive multiple-choice question bank.
+- Detailed explanations and direct links to relevant study materials.
+- Integrated annotation and highlighting tools.
+- Search, interactive navigation, and reading progress tracking.
+- Light and dark reading modes.
+
+**Instructor:** Dr. Hossein Miladi Gorji
 
 **Institution:** Semnan University of Medical Sciences
 
-## Key Features
+### Live Website
 
-- **Comprehensive Study Materials:** Six organized thematic modules covering major aspects of gastrointestinal physiology.
-- **Bilingual Content:** Educational materials available in both Persian and English.
-- **High-Yield Summaries:** Concise reviews of essential concepts, physiological mechanisms, and examination points.
-- **Interactive Question Bank:** 66 multiple-choice questions, including questions collected from previous examinations and newly authored questions.
-- **Detailed Explanations:** Explanatory feedback for questions with direct links to relevant sections of the study material.
-- **Integrated Study Tools:** Highlighting, underlining, freehand annotation, and eraser tools.
-- **Smart Navigation:** Interactive table of contents, instant search, and reading progress tracking.
-- **Personalized Reading Experience:** Light, dark, and automatic display modes.
-
-## Educational Content
-
-The portal covers major topics in gastrointestinal physiology, including:
-
-- Gastrointestinal regulation and electrophysiology
-- Mastication, swallowing, and salivary gland physiology
-- Gastric physiology
-- Small intestinal and colonic motility
-- Pancreatic and hepatobiliary secretions
-- Digestion and absorption of nutrients
-
-## Interactive Learning
-
-The assessment section combines two types of questions:
-
-1. **Previous Examination Questions:** Questions collected and organized from previous course examinations.
-2. **Authored Questions:** Additional questions developed with AI assistance, following the style and structure of the instructor's examination questions.
-
-Each question includes explanatory feedback and a direct reference to the corresponding educational material, helping students connect assessment with learning.
-
-## Authors & Editors
-
-- Shayan Zahmatkesh
-- Ali Shenayan
-- Taha Shahcheragh
-- Delaram Nazemian
-- Mahsa Amini
-- Rozhin Koozehsaz
-
-## Academic Acknowledgment
-
-**Course Instructor:** Dr. Hossein Miladi Gorji
-
-**Institution:** Semnan University of Medical Sciences, School of Medicine
-
-## Access the Portal
-
-The educational platform is publicly accessible through GitHub Pages:
-
-<p align="center">
-  <a href="https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/">
-    <strong>Visit Gastrointestinal Physiology Portal →</strong>
-  </a>
-</p>
+[Open Gastrointestinal Physiology Portal](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/)
 
 ---
 
-<p align="center">
-  Developed for medical education and collaborative learning.
-</p>
+## Future Development & Roadmap
 
-<p align="center">
-  <sub>Gastrointestinal Physiology | Semnan University of Medical Sciences</sub>
-</p>
+The project is designed to expand beyond a single university course and gradually incorporate major medical physiology references and examination-oriented resources.
+
+### 1. Textbook-Based Learning
+
+Planned educational sections based on:
+
+- **Guyton & Hall:** Textbook of Medical Physiology
+- **Berne & Levy:** Physiology
+- **Ganong:** Review of Medical Physiology
+
+### 2. Basic Sciences Examination Preparation
+
+A dedicated section for gastrointestinal physiology in the Medical Basic Sciences Examination, including:
+
+- Comprehensive examination-oriented notes.
+- High-yield concepts and summaries.
+- Topic-based practice questions.
+- Integrated review materials.
+
+### 3. Platform Development
+
+Future improvements may include:
+
+- Expanded interactive question banks.
+- More comprehensive bilingual resources.
+- Improved learning and assessment tools.
+- Additional textbook-based educational modules.
+
+---
+
+## Project Goals
+
+- Develop reliable and structured medical learning resources.
+- Integrate textbook knowledge with university teaching materials.
+- Improve accessibility through interactive web-based educational tools.
+- Build a growing digital library for medical physiology.
+
+---
+
+## Project Maintainer
+
+**Shayan Zahmatkesh**
+
+Medical Student | Medical Education | Digital Learning
+
+GitHub: [@shayanzahmatkesh](https://github.com/shayanzahmatkesh)
+
+---
+
+\<p align="center">   \<strong>Building better ways to learn medical physiology.\</strong> \</p>
+
+\<p align="center">   \<sub>An independent educational project — continuously evolving.\</sub> \</p>
