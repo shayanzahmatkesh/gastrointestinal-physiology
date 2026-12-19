@@ -568,7 +568,14 @@ body.edit-mode .spread-add-bar { display: flex; }
 .gallery-stage { position: relative; background: var(--bg-page); aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .gallery-media { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; cursor: zoom-in; padding: 0.5rem; }
 .gallery-media img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; background: #fff; }
-body:not(.edit-mode) [data-gal-del] { display: none; }
+body:not(.edit-mode) [data-gal-del],
+body:not(.edit-mode) [data-gal-move] { display: none; }
+.gallery-edit-controls { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; justify-content: flex-end; }
+.blk-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+.gallery-thumb[draggable="true"] { cursor: grab; }
+body.edit-mode .gallery-thumb[draggable="true"]:hover { border-color: var(--accent-amber); opacity: 1; }
+.gallery-thumb.dragging { opacity: 0.3; }
+.gallery-thumb.drag-over { border-color: var(--accent-amber); background: var(--accent-amber-soft); opacity: 1; }
 .gallery-controls { display: flex; justify-content: center; align-items: center; gap: 0.75rem; }
 .gallery-counter { font-variant-numeric: tabular-nums; color: var(--text-muted); }
 .gallery-nav-btn {
@@ -1350,8 +1357,6 @@ html.lightbox-open, body.lightbox-open { overflow: hidden; }
           <span class="btn-label lang-fa">مطالعه</span>
           <span class="btn-label lang-en">Study</span>
         </button>
-
-        
       </div>
     </div>
 
@@ -2599,8 +2604,16 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
   }
 
   async function getModuleData(modId) {
-    const base = window.PORTAL_MODULES && window.PORTAL_MODULES[modId];
+    let base = window.PORTAL_MODULES && window.PORTAL_MODULES[modId];
     if (!base) return null;
+    // Module data is split into portal-modN.js files and loaded on demand.
+    // Make sure full data is present before reading it (exports, WebP
+    // optimization and the editor all call this for unopened modules too).
+    if (!base.data) {
+      await ensureModuleLoaded(modId);
+      base = window.PORTAL_MODULES && window.PORTAL_MODULES[modId];
+      if (!base) return null;
+    }
     if (window.PUBLISHED_PORTAL_STATES && window.PUBLISHED_PORTAL_STATES[modId]) {
       return deepClone(window.PUBLISHED_PORTAL_STATES[modId]);
     }
@@ -3046,14 +3059,22 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
 
   function buildGalleryHTML(chIdx, spIdx, figures) {
     const f = figures[0];
-    const delBtn = IS_PUBLIC ? '' : `<button type="button" class="blk-btn del editor-only-el" data-gal-del="${chIdx},${spIdx},0">حذف تصویر</button>`;
+    const canReorder = !IS_PUBLIC && figures.length > 1;
+    const moveBtns = canReorder ? `
+      <button type="button" class="blk-btn" data-gal-move="first" title="انتقال به ابتدای گالری" disabled>⏮</button>
+      <button type="button" class="blk-btn" data-gal-move="prev" title="انتقال یک جایگاه به قبل" disabled>به قبل</button>
+      <button type="button" class="blk-btn" data-gal-move="next" title="انتقال یک جایگاه به بعد">به بعد</button>
+      <button type="button" class="blk-btn" data-gal-move="last" title="انتقال به انتهای گالری">⏭</button>
+    ` : '';
+    const delBtn = IS_PUBLIC ? '' : `<button type="button" class="blk-btn del" data-gal-del="${chIdx},${spIdx},0">حذف تصویر</button>`;
+    const editControls = IS_PUBLIC ? '' : `<div class="gallery-edit-controls editor-only-el">${moveBtns}${delBtn}</div>`;
     const navBtns = figures.length > 1 ? `
       <button type="button" class="gallery-nav-btn prev" aria-label="تصویر قبلی" data-gal-nav="${chIdx},${spIdx},-1">‹</button>
       <button type="button" class="gallery-nav-btn next" aria-label="تصویر بعدی" data-gal-nav="${chIdx},${spIdx},1">›</button>
     ` : '';
     const thumbs = figures.length > 1 ? '<div class="gallery-thumbs">' + figures.map((fig, i) => `
-      <button type="button" class="gallery-thumb ${i === 0 ? 'active' : ''}" data-gal-idx="${chIdx},${spIdx},${i}">
-        <img src="${galleryText(fig.src)}" alt="${galleryText(fig.tag) || i + 1}" loading="lazy" decoding="async">
+      <button type="button" class="gallery-thumb ${i === 0 ? 'active' : ''}" data-gal-idx="${chIdx},${spIdx},${i}"${IS_PUBLIC ? '' : ' title="برای تغییر ترتیب، تصویر را بکشید یا از دکمه‌های «به قبل / به بعد» استفاده کنید"'} draggable="${IS_PUBLIC ? 'false' : 'true'}">
+        <img src="${galleryText(fig.src)}" alt="${galleryText(fig.tag) || i + 1}" loading="lazy" decoding="async" draggable="false">
       </button>
     `).join('') + '</div>' : '';
 
@@ -3061,9 +3082,7 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
       <div class="figure-gallery-box" data-gal-ch="${chIdx}" data-gal-sp="${spIdx}" data-cur="0">
         <div class="gallery-header-bar">
           <span class="gallery-fig-tag">${galleryText(f.tag) || 'تصویر'}</span>
-          <div style="display:flex;gap:0.35rem;align-items:center">
-            ${delBtn}
-          </div>
+          ${editControls}
         </div>
         <div class="gallery-stage">
           <div class="gallery-media" data-open-lightbox="${chIdx},${spIdx},0">
@@ -4251,6 +4270,22 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
         updateGalleryBox(th.closest('.figure-gallery-box'), c, s, i);
         return;
       }
+      const gmove = e.target.closest('[data-gal-move]');
+      if (gmove && state.editMode && !gmove.disabled) {
+        const box = gmove.closest('.figure-gallery-box');
+        const c = Number(box.dataset.galCh), s = Number(box.dataset.galSp);
+        const figs = currentData.chapters[c].spreads[s].figures;
+        const cur = Number(box.dataset.cur) || 0;
+        const dir = gmove.dataset.galMove;
+        let target = cur;
+        if (dir === 'first') target = 0;
+        else if (dir === 'prev') target = cur - 1;
+        else if (dir === 'next') target = cur + 1;
+        else if (dir === 'last') target = figs.length - 1;
+        if (target < 0 || target >= figs.length || target === cur) return;
+        reorderGalleryFigure(c, s, cur, target);
+        return;
+      }
       const gdel = e.target.closest('[data-gal-del]');
       if (gdel && state.editMode) {
         syncDomToData();
@@ -4309,6 +4344,48 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
       $('#compressWebpBtn').addEventListener('click', compressAllImagesToWebP);
       $('#exportHtmlBtn').addEventListener('click', () => exportStandaloneHtml(false));
       $('#exportPublicHtmlBtn').addEventListener('click', () => exportStandaloneHtml(true));
+
+      // ---------- Gallery Image Reordering (Drag & Drop Thumbnails) ----------
+      let dragThumb = null;
+      const clearThumbDragState = () => $$('.gallery-thumb.dragging, .gallery-thumb.drag-over').forEach(t => t.classList.remove('dragging', 'drag-over'));
+      $('#atlasContent').addEventListener('dragstart', e => {
+        const th = e.target.closest('.gallery-thumb');
+        if (!th) return;
+        if (!state.editMode) { e.preventDefault(); return; }
+        const box = th.closest('.figure-gallery-box');
+        dragThumb = { c: Number(box.dataset.galCh), s: Number(box.dataset.galSp), idx: Number(th.dataset.galIdx.split(',')[2]) };
+        th.classList.add('dragging');
+        try {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', 'gallery-thumb:' + dragThumb.c + ',' + dragThumb.s + ',' + dragThumb.idx);
+        } catch (err) { /* ignore */ }
+      });
+      $('#atlasContent').addEventListener('dragover', e => {
+        if (!dragThumb) return;
+        const th = e.target.closest('.gallery-thumb');
+        if (!th) return;
+        const box = th.closest('.figure-gallery-box');
+        if (Number(box.dataset.galCh) !== dragThumb.c || Number(box.dataset.galSp) !== dragThumb.s) return;
+        e.preventDefault();
+        try { e.dataTransfer.dropEffect = 'move'; } catch (err) { /* ignore */ }
+        const idx = Number(th.dataset.galIdx.split(',')[2]);
+        $$('.gallery-thumb.drag-over', box).forEach(t => { if (t !== th) t.classList.remove('drag-over'); });
+        if (idx !== dragThumb.idx) th.classList.add('drag-over');
+      });
+      $('#atlasContent').addEventListener('drop', e => {
+        if (!dragThumb) return;
+        const th = e.target.closest('.gallery-thumb');
+        if (!th) return;
+        const box = th.closest('.figure-gallery-box');
+        const to = Number(th.dataset.galIdx.split(',')[2]);
+        const drag = dragThumb;
+        dragThumb = null;
+        clearThumbDragState();
+        if (Number(box.dataset.galCh) !== drag.c || Number(box.dataset.galSp) !== drag.s || to === drag.idx) return;
+        e.preventDefault();
+        reorderGalleryFigure(drag.c, drag.s, drag.idx, to);
+      });
+      $('#atlasContent').addEventListener('dragend', () => { dragThumb = null; clearThumbDragState(); });
 
       $$('[data-cmd]').forEach(b => b.addEventListener('click', () => document.execCommand(b.dataset.cmd, false, null)));
       $('#textColorInput').addEventListener('input', e => document.execCommand('foreColor', false, e.target.value));
@@ -4475,16 +4552,25 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
         if (file) setPastedPreview(await fileToDataUrl(file));
       });
 
-      $('#addFigureForm').addEventListener('submit', e => {
+      $('#addFigureForm').addEventListener('submit', async e => {
         e.preventDefault();
         const [ci, si] = $('#figTargetSpreadId').value.split(',').map(Number);
-        const src = state.pastedImageDataUrl || $('#figUrlInput').value.trim();
+        let src = state.pastedImageDataUrl || $('#figUrlInput').value.trim();
         if (!src) {
           toast('لطفاً یک تصویر Paste کنید، فایل انتخاب کنید یا لینک وارد نمایید.');
           return;
         }
         const tag = $('#figTagInput').value.trim() || 'تصویر علمی';
         const caption = $('#figCaptionInput').value.trim();
+        // Automatically compress pasted/uploaded raster images to WebP so the
+        // portal stays fast on mobile. (Remote links and SVGs are kept as-is.)
+        if (src.startsWith('data:image/') && !src.startsWith('data:image/svg')) {
+          try {
+            const res = await convertDataUrlToWebP(src, 1280, 0.78);
+            if (res && res.dataUrl) src = res.dataUrl;
+          } catch (err) { /* keep the original image */ }
+        }
+        if (!currentData || !currentData.chapters[ci] || !currentData.chapters[ci].spreads[si]) return;
         syncDomToData();
         currentData.chapters[ci].spreads[si].figures = currentData.chapters[ci].spreads[si].figures || [];
         currentData.chapters[ci].spreads[si].figures.push({ src, tag, caption });
@@ -4630,6 +4716,23 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
   }
 
+  function reorderGalleryFigure(chIdx, spIdx, fromIdx, toIdx) {
+    if (!currentData) return;
+    const figs = currentData.chapters[chIdx] && currentData.chapters[chIdx].spreads[spIdx] && currentData.chapters[chIdx].spreads[spIdx].figures;
+    if (!figs || fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= figs.length || toIdx >= figs.length) return;
+    syncDomToData();
+    const [moved] = figs.splice(fromIdx, 1);
+    figs.splice(toIdx, 0, moved);
+    saveModuleData(state.activeModId, currentData);
+    renderChapters(currentData);
+    const newBox = document.querySelector(`#atlasContent .figure-gallery-box[data-gal-ch="${chIdx}"][data-gal-sp="${spIdx}"]`);
+    if (newBox) {
+      updateGalleryBox(newBox, chIdx, spIdx, toIdx);
+      try { newBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) { /* ignore */ }
+    }
+    toast(`ترتیب تصاویر تغییر کرد ✓ (${toIdx + 1} از ${figs.length})`);
+  }
+
   function updateGalleryBox(box, chIdx, spIdx, idx) {
     const figs = currentData.chapters[chIdx].spreads[spIdx].figures;
     const f = figs[idx];
@@ -4643,6 +4746,12 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
     $('.gallery-cap-text', box).textContent = f.caption || '';
     const del = $('[data-gal-del]', box);
     if (del) del.dataset.galDel = `${chIdx},${spIdx},${idx}`;
+    $$('[data-gal-move]', box).forEach(btn => {
+      const dir = btn.dataset.galMove;
+      const atStart = idx <= 0;
+      const atEnd = idx >= figs.length - 1;
+      btn.disabled = (dir === 'first' || dir === 'prev') ? atStart : atEnd;
+    });
     $$('.gallery-thumb', box).forEach((t, i) => t.classList.toggle('active', i === idx));
   }
 
