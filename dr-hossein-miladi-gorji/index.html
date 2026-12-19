@@ -1067,19 +1067,27 @@ body:not(.on-home) .portal-home-view { display: none !important; }
 .math-preset-btn { padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--surface-subtle); font-size: 0.8rem; font-weight: 700; }
 .math-preset-btn:hover { border-color: var(--accent-primary); background: var(--accent-primary-soft); color: var(--accent-primary); }
 .math-preview-box { min-height: 58px; padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-canvas); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; direction: ltr; }
-.mt-formula { direction: ltr; unicode-bidi: isolate; display: inline-block; padding: 0 0.06em; margin: 0 0.08em; vertical-align: middle; color: inherit; font-weight: inherit; line-height: 1.2; }
+.mt-formula { direction: ltr; unicode-bidi: isolate; display: inline-block; padding: 0 0.06em; margin: 0 0.08em; vertical-align: baseline; color: inherit; font-weight: inherit; line-height: normal; }
 .mt-formula mjx-container, .auto-math mjx-container, .math-preview-box mjx-container { display: inline-block; direction: ltr; unicode-bidi: isolate; margin: 0 !important; }
 .mt-formula:empty, .auto-math:empty { display: none; }
-.auto-math { direction: ltr; unicode-bidi: isolate; display: inline-block; vertical-align: middle; margin: 0 0.08em; }
+.auto-math { direction: ltr; unicode-bidi: isolate; display: inline-block; vertical-align: baseline; margin: 0 0.08em; line-height: normal; }
 /* Display formula on its own centred line (fractions / multi-line equations) */
 .formula-block { display: block; direction: ltr; unicode-bidi: isolate; text-align: center; margin: 0.6rem 0 0.45rem; line-height: 1.15; }
 .formula-block .mt-formula { margin: 0; padding: 0; display: inline-block; }
 /* LTR-isolated inline token (units, values, comparisons) inside RTL prose */
 .ltr-inline { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
 .ltr-inline.ltr-flow { display: inline; white-space: normal; }
+/* Keeps a parenthesis glued to the inline-block formula/term it wraps so a line break cannot orphan it */
+.paren-lock { white-space: nowrap; }
 /* High-fidelity MathJax CommonHTML / SVG rendering */
-mjx-container { direction: ltr !important; unicode-bidi: isolate; }
-mjx-container[jax="SVG"] > svg { overflow: visible; }
+mjx-container { direction: ltr !important; unicode-bidi: isolate; display: inline-block; }
+/* MathJax SVG output splits long inline formulas into several inline <svg> pieces
+   joined by <mjx-break> hints. The global `img, svg { display:block }` rule made
+   each piece a block element, stacking formulas onto multiple lines. Keep the
+   MathJax-rendered SVGs inline so formulas flow and baseline-align with text. */
+mjx-container[jax="SVG"] > svg { display: inline-block !important; max-width: none !important; overflow: visible; }
+mjx-container[jax="SVG"] { white-space: nowrap; }
+mjx-container[jax="SVG"] mjx-break { white-space: normal; }
 mjx-container[jax="CHTML"] { line-height: 0; }
 .mt-formula, .auto-math { font-size: 1.03em; }
 .math-preview-box mjx-container { font-size: 1.12em; }
@@ -1277,7 +1285,8 @@ html.lightbox-open, body.lightbox-open { overflow: hidden; }
       },
       svg: {
         scale: 1.05,
-        displayAlign: 'center'
+        displayAlign: 'center',
+        linebreaks: { inline: false }
       },
       options: {
         enableMenu: false,
@@ -2407,6 +2416,107 @@ window.PORTAL_MODULES = {"mod1":{"id":"mod1","order":1,"icon":"⚡","titleFa":"�
         const frag = document.createDocumentFragment();
         parts.forEach(p => frag.appendChild(p));
         node.parentNode.replaceChild(frag, node);
+      }
+    });
+    lockParens(root);
+  }
+
+  // Parentheses wrapping an inline-block formula/term (e.g. "(pKa ≈ 3.7)")
+  // must never be split from it by a line break. Wrap the paren and the adjacent
+  // inline unit in a nowrap span (direction is inherited, so RTL parentheses
+  // still mirror and sit on the correct side of the formula). Also climbs through
+  // inline wrappers like <strong> so "(حدود <strong>8</strong>)" is covered too.
+  function lockParens(root) {
+    if (!root || !root.querySelectorAll) return;
+    const OPEN_RE = /[(\[]\s*$/;
+    const CLOSE_RE = /^\s*[)\]]/;
+    const INLINE_TAGS = /^(STRONG|B|EM|I|SPAN|A|U|S|SUP|SUB|MARK|SMALL|CODE|ABBR|CITE|Q|DEL|INS|FONT|LABEL)$/;
+    const isInlineWrapper = node => {
+      if (!node || node.nodeType !== 1 || !INLINE_TAGS.test(node.tagName)) return false;
+      if (node.classList.contains('lang-fa') || node.classList.contains('lang-en') ||
+          node.classList.contains('ltr-inline') || node.classList.contains('paren-lock') ||
+          node.classList.contains('gallery-fig-tag')) return false;
+      return getComputedStyle(node).display === 'inline';
+    };
+    const prevContent = node => {
+      let p = node.previousSibling;
+      while (p) {
+        if (p.nodeType === 3) { if (p.nodeValue.trim()) return p; }
+        else if (p.nodeType === 1) return p;
+        p = p.previousSibling;
+      }
+      return null;
+    };
+    const nextContent = node => {
+      let n = node.nextSibling;
+      while (n) {
+        if (n.nodeType === 3) { if (n.nodeValue.trim()) return n; }
+        else if (n.nodeType === 1) return n;
+        n = n.nextSibling;
+      }
+      return null;
+    };
+    const wrapUnit = (unit, openTxt, openIdx, closeTxt, closeEnd) => {
+      const parent = unit.parentNode;
+      if (!parent || parent.nodeType !== 1) return;
+      const lock = document.createElement('span');
+      lock.className = 'paren-lock';
+      parent.insertBefore(lock, unit);
+      if (openTxt && openIdx >= 0) {
+        const openText = openTxt.nodeValue.slice(openIdx);
+        openTxt.nodeValue = openTxt.nodeValue.slice(0, openIdx);
+        if (!openTxt.nodeValue) openTxt.remove();
+        lock.appendChild(document.createTextNode(openText));
+      }
+      lock.appendChild(unit);
+      if (closeTxt && closeEnd > 0) {
+        const closeText = closeTxt.nodeValue.slice(0, closeEnd);
+        closeTxt.nodeValue = closeTxt.nodeValue.slice(closeEnd);
+        if (!closeTxt.nodeValue) closeTxt.remove();
+        lock.appendChild(document.createTextNode(closeText));
+      }
+    };
+    const els = Array.from(root.querySelectorAll('.mt-formula, .auto-math, .ltr-inline, .chem'));
+    els.forEach(el => {
+      if (!el.isConnected || el.closest('.paren-lock')) return;
+      // Nearest "(" before the element (direct sibling or just outside inline wrappers)
+      let openUnit = null, openTxt = null, openIdx = -1;
+      let cur = el;
+      while (cur && cur.parentNode && cur.parentNode.nodeType === 1) {
+        const prev = prevContent(cur);
+        if (prev) {
+          if (prev.nodeType === 3) {
+            const m = OPEN_RE.exec(prev.nodeValue);
+            if (m) { openUnit = cur; openTxt = prev; openIdx = m.index; }
+          }
+          break;
+        }
+        const parent = cur.parentNode;
+        if (!isInlineWrapper(parent)) break;
+        cur = parent;
+      }
+      // Nearest ")" after the element
+      let closeUnit = null, closeTxt = null, closeEnd = -1;
+      cur = el;
+      while (cur && cur.parentNode && cur.parentNode.nodeType === 1) {
+        const next = nextContent(cur);
+        if (next) {
+          if (next.nodeType === 3) {
+            const m = CLOSE_RE.exec(next.nodeValue);
+            if (m) { closeUnit = cur; closeTxt = next; closeEnd = m[0].length; }
+          }
+          break;
+        }
+        const parent = cur.parentNode;
+        if (!isInlineWrapper(parent)) break;
+        cur = parent;
+      }
+      if (!openUnit && !closeUnit) return;
+      if (openUnit && closeUnit && openUnit === closeUnit) {
+        wrapUnit(openUnit, openTxt, openIdx, closeTxt, closeEnd);
+      } else {
+        if (openUnit) wrapUnit(openUnit, openTxt, openIdx, null, -1);
+        if (closeUnit) wrapUnit(closeUnit, null, -1, closeTxt, closeEnd);
       }
     });
   }
