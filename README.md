@@ -1,99 +1,20 @@
-<h1 align="center">Gastrointestinal Physiology | Medical Education Project</h1>
+# پورتال جامع فیزیولوژی دستگاه گوارش | Gastrointestinal Physiology Portal
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Field-Medical_Education-1565C0?style=for-the-badge" alt="Field: Medical Education" />
-  <img src="https://img.shields.io/badge/Subject-Gastrointestinal_Physiology-00897B?style=for-the-badge" alt="Subject: Gastrointestinal Physiology" />
-  <img src="https://img.shields.io/badge/Status-Actively_Expanding-7B61FF?style=for-the-badge" alt="Status: Actively Expanding" />
-</p>
+جزوهٔ تعاملی، دوزبانه (فارسی/انگلیسی) و نسخه‌های چاپی PDF فیزیولوژی دستگاه گوارش — دانشکدهٔ پزشکی، دانشگاه علوم پزشکی سمنان.
 
-<p align="center">
-  <a href="https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/">
-    <strong>EXPLORE THE LIVE EDUCATIONAL PORTAL →</strong>
-  </a>
-</p>
+- **استاد درس:** دکتر حسین میلادی گرجی (Dr. Hossein Miladi-Gorji)
+- **نویسندگان و تدوین:** شایان زحمت‌کش، علی شنائیان، طاها شاهچراغ، دلارام ناظمیان، مهسا امینی، روژین کوزه‌ساز
+- **پورتال آنلاین:** [shayanzahmatkesh.github.io/gastrointestinal-physiology](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/)
+- **کانال تلگرام جزوات:** [@semums_med59jozve](https://t.me/semums_med59jozve)
 
----
-
-## Overview
-
-An independent medical education project dedicated to developing comprehensive, structured, and interactive learning resources in gastrointestinal physiology.
-
-The project aims to bring together academic textbooks, university lecture materials, examination resources, and interactive learning tools within a unified digital platform. Its primary focus is to make complex physiological concepts easier to understand, review, and master through well-organized educational content.
-
----
-
-## Current Project
-
-### Gastrointestinal Physiology — Dr. Hossein Miladi Gorji
-
-The first published section of this project is an interactive educational portal developed for gastrointestinal physiology.
-
-**Current features:**
-- Six comprehensive thematic modules.
-- Bilingual Persian and English educational content.
-- Structured lecture notes and high-yield summaries.
-- Interactive multiple-choice question bank.
-- Detailed explanations and direct links to relevant study materials.
-- Integrated annotation and highlighting tools.
-- Search, interactive navigation, and reading progress tracking.
-- Light and dark reading modes.
-
-- **Instructor:** Dr. Hossein Miladi Gorji
-- **Institution:** Semnan University of Medical Sciences
-
-### Live Website
-
-[Open Gastrointestinal Physiology Portal](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/dr-hossein-miladi-gorji/)
-
----
-
-## Future Development & Roadmap
-
-The project is designed to expand beyond a single university course and gradually incorporate major medical physiology references and examination-oriented resources.
-
-### 1. Textbook-Based Learning
-Planned educational sections based on:
-- *Guyton & Hall: Textbook of Medical Physiology*
-- *Berne & Levy: Physiology*
-- *Ganong: Review of Medical Physiology*
-
-### 2. Basic Sciences Examination Preparation
-A dedicated section for gastrointestinal physiology in the Medical Basic Sciences Examination, including:
-- Comprehensive examination-oriented notes.
-- High-yield concepts and summaries.
-- Topic-based practice questions.
-- Integrated review materials.
-
-### 3. Platform Development
-Future improvements may include:
-- Expanded interactive question banks.
-- More comprehensive bilingual resources.
-- Improved learning and assessment tools.
-- Additional textbook-based educational modules.
-
----
-
-## Project Goals
-
-- Develop reliable and structured medical learning resources.
-- Integrate textbook knowledge with university teaching materials.
-- Improve accessibility through interactive web-based educational tools.
-- Build a growing digital library for medical physiology.
-
----
-
-## Project Maintainer
-
-**Shayan Zahmatkesh**  
-Medical Student | Medical Education | Digital Learning  
-GitHub: [@shayanzahmatkesh](https://github.com/shayanzahmatkesh)  
-Telegram: [@shayanzahmatkesh](https://t.me/shayanzahmatkesh)
-
----
-
-<p align="center">
-  <strong>Building better ways to learn medical physiology.</strong>
-</p>
-<p align="center">
-  <sub>An independent educational project — continuously evolving.</sub>
-</p>
+## ویژگی‌های نسخهٔ جدید
+- **۶ مبحث کامل و هماهنگ دوزبانه (`mod01` تا `mod06`):** تنظیم و الکتروفیزیولوژی، جویدن/بلع/مری/بزاق، معده، رودهٔ کوچک و کولون، پانکراس و کبد و صفرا، و هضم و جذب.
+- **۲۱۶ تصویر استخراج‌شده و بهینه** (`figures/mod01..mod06/`) همراه با **عنوان و کپشن تخصصی دوزبانه (فارسی و انگلیسی)** برای تک‌تک تصاویر.
+- **۳۰۴ سؤال چهارگزینه‌ای با پاسخنامهٔ تشریحی:** شامل **۲۳۸ سؤال آزمون علوم پایه** (استخراج و ویراستاری‌شده) + **۶۶ سؤال تألیفی و مفهومی**.
+- **فلش‌کارت تعاملی هوشمند درون سایت (`js/flashcards.js`):** مرور **۳۲۰ کارت** (۳۰۴ سؤال + ۱۶ خلاصهٔ شب‌امتحانی) با الگوریتم تکرار فاصله‌دار (`SM-2`).
+- **۳ نسخهٔ اصلی PDF + ۶ فایل PDF مجزای قابل چاپ** (با «بسم الله الرحمن الرحیم»، ۲ کد QR وبسایت و کانال تلگرام، شماره‌صفحهٔ دایره‌ای، فهرست کلیک‌پذیر و ارجاع درون‌متنی شکل‌ها):
+  - `exports/gi_physiology_complete_guide_fa.pdf` — جزوهٔ کامل + ۳۰۴ سؤال و پاسخنامه (۷۱ صفحه • ۱۹٫۵ MB)
+  - `exports/gi_physiology_handout_fa.pdf` — جزوهٔ درسی کامل بدون سؤالات (۳۳ صفحه • ۱۷٫۴ MB)
+  - `exports/gi_physiology_questions_fa.pdf` — فقط بانک ۳۰۴ سؤال علوم پایه و تألیفی + پاسخنامه (۴۲ صفحه • ۲٫۱ MB)
+  - `exports/chapters/ch01.pdf` تا `exports/chapters/ch06.pdf` — PDF مجزای قابل چاپ برای هر مبحث (۴ تا ۷ صفحه)
+- **تم برفی گرم‌مسی** با کلاهک برفی روی کارت‌های مباحث، فونت خودمیزبان `Vazirmatn` (بدون CDN خارجی)، فلش‌های SVG استاندارد و تایپوگرافی خوانا روی موبایل.
