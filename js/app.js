@@ -1,16 +1,16 @@
 /* ==========================================================================
-   MEDICAL BACTERIOLOGY PORTAL — CORE APPLICATION ENGINE (js/app.js)
-   Instructor: Dr. Omid Pajand | Authors: Shayan Zahmatkesh | SEMUMS
+   GASTROINTESTINAL PHYSIOLOGY PORTAL — CORE APPLICATION ENGINE (js/app.js)
+   Instructor: Dr. Hossein Miladi-Gorji | SEMUMS
    ========================================================================== */
 (function () {
   'use strict';
 
-  const STORAGE_PREFIX = window.PORTAL_STORAGE_PREFIX || 'viro_portal_v1_';
+  const STORAGE_PREFIX = window.PORTAL_STORAGE_PREFIX || 'gi_phys_portal_v1_';
   const IS_PUBLIC = !!window.IS_PUBLIC_RELEASE;
-  const PORTAL_AUTHORS_FA = 'شایان زحمت‌کش';
-  const PORTAL_AUTHORS_EN = 'Shayan Zahmatkesh';
-  const PORTAL_INSTRUCTOR_FA = 'دکتر امید پژند';
-  const PORTAL_INSTRUCTOR_EN = 'Dr. Omid Pajand';
+  const PORTAL_AUTHORS_FA = 'شایان زحمت‌کش، علی شنائیان، طاها شاهچراغ، دلارام ناظمیان، مهسا امینی، روژین کوزه‌ساز';
+  const PORTAL_AUTHORS_EN = 'Shayan Zahmatkesh, Ali Shenayan, Taha Shahcheragh, Delaram Nazemian, Mahsa Amini, Rozhin Koozehsaz';
+  const PORTAL_INSTRUCTOR_FA = 'دکتر حسین میلادی گرجی';
+  const PORTAL_INSTRUCTOR_EN = 'Dr. Hossein Miladi-Gorji';
 
   /* ==========================================================================
      UNLIMITED LOCAL STORAGE (IndexedDB)
@@ -22,7 +22,7 @@
      several GB). localStorage is only kept for tiny settings (lang/theme)
      and as a last-resort fallback when IndexedDB is unavailable.
      ========================================================================== */
-  const DB_NAME = 'viro_portal_store';
+  const DB_NAME = 'gi_phys_portal_store';
   const DB_VERSION = 1;
   const DB_STORE = 'kv';
   const memStore = new Map(); // in-memory mirror so rendering stays synchronous
@@ -1431,7 +1431,7 @@
     $('#headerBrandFa').title = 'پورتال فیزیولوژی گوارش';
     $('#headerBrandEn').textContent = 'GI Physiology Portal';
     $('#headerBrandEn').title = 'GI Physiology Portal';
-    document.title = 'پورتال جامع باکتری‌شناسی پزشکی | GI Physiology Portal';
+    document.title = 'پورتال جامع فیزیولوژی دستگاه گوارش | GI Physiology Portal';
     removeReturnQuizFab();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1441,9 +1441,10 @@
     const mod = window.PORTAL_MODULES[modId];
     if (!mod) return;
     const chNumMatch = String(modId).match(/\d+/);
+    const chPdfHref = chNumMatch ? `exports/chapters/ch${String(Number(chNumMatch[0])).padStart(2, '0')}.pdf` : '';
     const chPdfEl = $('#chapterPdfLink');
-    if (chPdfEl && chNumMatch) {
-      chPdfEl.href = `exports/chapters/ch${String(Number(chNumMatch[0])).padStart(2, '0')}.pdf`;
+    if (chPdfEl && chPdfHref) {
+      chPdfEl.href = chPdfHref;
     }
     if (state.editMode) toggleEditMode(false);
     const token = ++openModuleToken;
@@ -1459,42 +1460,49 @@
       return;
     }
     if (token !== openModuleToken) return; // another module/home was opened meanwhile
-    const freshMod = window.PORTAL_MODULES[modId] || mod;
-    const data = await getModuleData(modId);
-    if (!data || token !== openModuleToken) { showModuleLoading(false); return; }
-    // Slow-internet optimization: ONLY load 1.8 MB MathJax if this chapter actually contains LaTeX!
-    const rawBlob = (data.chapters || []).map(c => c.html || '').join(' ');
-    if (/\$\$|\\\(|\\\[|auto-math/.test(rawBlob)) {
-      ensureMathJax().catch(() => {});
+    try {
+      const freshMod = window.PORTAL_MODULES[modId] || mod;
+      const data = await getModuleData(modId);
+      if (!data || token !== openModuleToken) return;
+      // Pre-load local MathJax whenever this module contains inline/display LaTeX in text, summary, or quiz
+      const hasMath = /\\\(|\\\[|\$\$|auto-math/.test(JSON.stringify(data.chapters || []))
+        || /\\\(|\\\[|\$\$/.test(JSON.stringify(freshMod.quiz || []));
+      if (hasMath) {
+        ensureMathJax().catch(() => {});
+      }
+
+      state.activeModId = modId;
+      currentData = data;
+      state.quizAnswers = {};
+      state.quizFilter = 'all';
+      clearSearch();
+      removeReturnQuizFab();
+
+      document.body.classList.remove('on-home');
+      $('#headerBrandFa').textContent = freshMod.titleFa;
+      $('#headerBrandFa').title = freshMod.titleFa;
+      $('#headerBrandEn').textContent = freshMod.titleEn;
+      $('#headerBrandEn').title = freshMod.titleEn;
+      document.title = `${freshMod.titleFa} | پورتال فیزیولوژی گوارش`;
+
+      if (!fromPopstate) {
+        const hashStr = '#' + modId + (targetId ? '/' + targetId : '');
+        safePushHistory({ view: 'module', modId, targetId: targetId || null }, hashStr);
+      }
+
+      renderModuleHero(freshMod, currentData);
+      renderChapters(currentData);
+      renderYoutubeVideos(freshMod);
+      renderSummary(freshMod);
+      renderQuiz(freshMod);
+      renderTOC(currentData, freshMod);
+      loadStudyPenStrokes(modId);
+    } catch (renderErr) {
+      console.error('[gi-portal] module render failed:', renderErr);
+      toast('خطایی در نمایش مبحث رخ داد؛ لطفاً صفحه را تازه‌سازی کنید.');
+    } finally {
+      if (token === openModuleToken) showModuleLoading(false);
     }
-
-    state.activeModId = modId;
-    currentData = data;
-    state.quizAnswers = {};
-    state.quizFilter = 'all';
-    clearSearch();
-    removeReturnQuizFab();
-
-    document.body.classList.remove('on-home');
-    $('#headerBrandFa').textContent = freshMod.titleFa;
-    $('#headerBrandFa').title = freshMod.titleFa;
-    $('#headerBrandEn').textContent = freshMod.titleEn;
-    $('#headerBrandEn').title = freshMod.titleEn;
-    document.title = `${freshMod.titleFa} | پورتال فیزیولوژی گوارش`;
-
-    if (!fromPopstate) {
-      const hashStr = '#' + modId + (targetId ? '/' + targetId : '');
-      safePushHistory({ view: 'module', modId, targetId: targetId || null }, hashStr);
-    }
-
-    renderModuleHero(freshMod, currentData);
-    renderChapters(currentData);
-    renderYoutubeVideos(freshMod);
-    renderSummary(freshMod);
-    renderQuiz(freshMod);
-    renderTOC(currentData, freshMod);
-    loadStudyPenStrokes(modId);
-    showModuleLoading(false);
 
     setTimeout(() => {
       if (targetId) {
@@ -1524,9 +1532,14 @@
     if (data.chapters && data.chapters[0]) {
       $('#qnavStartGuide').setAttribute('href', '#' + data.chapters[0].id);
     }
-    const mmCard = $('#qnavMindmapCard');
-    if (mmCard && mod && mod.id) {
-      mmCard.setAttribute('href', 'mindmap.html?mod=' + encodeURIComponent(mod.id));
+    const fcCard = $('#qnavFlashcardsCard');
+    if (fcCard && mod && mod.id) {
+      fcCard.setAttribute('data-open-fc', mod.id);
+    }
+    const pdfCard = $('#qnavPdfCard');
+    const numM = mod && mod.id ? String(mod.id).match(/\d+/) : null;
+    if (pdfCard && numM) {
+      pdfCard.setAttribute('href', `exports/chapters/ch${String(Number(numM[0])).padStart(2, '0')}.pdf`);
     }
     $('#moduleFooterText').innerHTML = `
       <span class="lang-fa">${mod.titleFa} • استاد: ${PORTAL_INSTRUCTOR_FA} • نویسندگان: ${PORTAL_AUTHORS_FA}</span>
@@ -1581,13 +1594,23 @@
     quizLink.innerHTML = `<span>📝</span><span class="lang-fa">آزمون تعاملی (${(mod.quiz || []).length})</span><span class="lang-en">Interactive Quiz (${(mod.quiz || []).length})</span>`;
     list.appendChild(quizLink);
 
-    const mmLink = document.createElement('a');
-    mmLink.className = 'toc-special-link is-mindmap';
-    mmLink.href = 'mindmap.html?mod=' + encodeURIComponent(mod.id);
-    mmLink.target = '_blank';
-    mmLink.rel = 'noopener';
-    mmLink.innerHTML = '<span>🧠</span><span class="lang-fa">مایندمپ مبحث (تب جدید ↗)</span><span class="lang-en">Module Mindmap (New Tab ↗)</span>';
-    list.appendChild(mmLink);
+    const fcLink = document.createElement('button');
+    fcLink.type = 'button';
+    fcLink.className = 'toc-special-link is-mindmap';
+    fcLink.setAttribute('data-open-fc', mod.id);
+    fcLink.innerHTML = '<span>🃏</span><span class="lang-fa">فلش‌کارت تعاملی مبحث</span><span class="lang-en">Module Flashcards</span>';
+    list.appendChild(fcLink);
+
+    const chM = String(mod.id || '').match(/\d+/);
+    if (chM) {
+      const pdfLink = document.createElement('a');
+      pdfLink.className = 'toc-special-link is-pdf';
+      pdfLink.href = `exports/chapters/ch${String(Number(chM[0])).padStart(2, '0')}.pdf`;
+      pdfLink.target = '_blank';
+      pdfLink.rel = 'noopener';
+      pdfLink.innerHTML = '<span>📄</span><span class="lang-fa">دانلود / چاپ PDF مبحث</span><span class="lang-en">Download / Print PDF</span>';
+      list.appendChild(pdfLink);
+    }
     fixBidi(list);
   }
 
@@ -1657,6 +1680,7 @@
       </div>
     `;
 
+    const galFigs = (sp.galleryFigures && sp.galleryFigures.length) ? sp.galleryFigures : (sp.figures || []);
     art.innerHTML = `
       <div class="spread-header-row">
         <h3 class="spread-subheading">
@@ -1668,7 +1692,7 @@
       </div>
       <div class="spread-blocks"></div>
       <div class="empty-hint">برای افزودن محتوا به این بخش از دکمه‌های زیر استفاده کنید.</div>
-      ${sp.galleryFigures && sp.galleryFigures.length ? buildGalleryHTML(chIdx, spIdx, sp.galleryFigures) : ''}
+      ${galFigs.length ? buildGalleryHTML(chIdx, spIdx, galFigs) : ''}
       ${addBar}
     `;
 
@@ -2672,7 +2696,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = isPublicRelease ? 'bacteriology-portal-public.html' : 'bacteriology-portal-backup.html';
+    a.download = isPublicRelease ? 'gi-physiology-portal-public.html' : 'gi-physiology-portal-backup.html';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     toast(isPublicRelease
