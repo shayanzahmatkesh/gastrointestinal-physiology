@@ -434,7 +434,7 @@
           bullets: (card.points || card.bullets || []).map(pt => ({ fa: pt.fa || '', en: pt.en || '' }))
         })),
         quiz: (m.quiz || []).map(q => {
-          const srcKey = q.source === 'prof' ? 'prof' : (q.source === 'olumpaye' ? 'olumpaye' : 'authored');
+          const srcKey = q.source === 'olumpaye' ? 'olumpaye' : 'prof';
           const srcLabel = sourceLabels[srcKey] || sourceLabels.authored;
           const sec = sectionById[q.sectionId];
           return {
@@ -2050,7 +2050,7 @@
 
   // ---------- Interactive Quiz ----------
   const quizTopics = {
-    'سؤالات استاد':'Professor’s Questions', 'سؤالات علوم پایه':'Basic Sciences Questions', 'سؤالات تألیفی':'Authored Questions',
+    'سؤالات استاد':'Professor’s Questions', 'سؤالات علوم پایه':'Basic Sciences Questions', 'سؤال استاد':"Professor's Question", 'سؤال علوم پایه':'Basic Sciences MCQ',
     'ایمنی و مقررات':'Lab safety', 'میکروسکوپ نوری':'Light microscopy',
     'کلیات خون و گسترش':'Blood & smears', 'رنگ‌آمیزی گیمسا':'Giemsa staining',
     'فرمول لکوسیتر (DLC)':'Differential count (DLC)', 'شمارش RBC':'RBC count',

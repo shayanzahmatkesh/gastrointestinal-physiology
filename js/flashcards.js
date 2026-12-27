@@ -1,5 +1,5 @@
 /* Native In-Browser Spaced-Repetition Flashcard Studio (SM-2 + localStorage)
-   Powers ALL 238 Basic Sciences MCQs + 66 Authored MCQs + 16 Exam-Night Summary Cards (320 GI Physiology flashcards) with zero external apps. */
+   Powers ALL 66 Professor's Questions + 223 Basic Sciences MCQs + 16 Exam-Night Summary Cards (305 GI Physiology flashcards) with zero external apps. */
 (function () {
   'use strict';
 
@@ -100,7 +100,7 @@
               modFa: meta.fa,
               modEn: meta.en,
               kind: 'mcq',
-              qType: (q.questionType === 'basic_sciences' || q.source === 'olumpaye') ? 'basic_sciences' : 'authored',
+              qType: (q.questionType === 'basic_sciences' || q.source === 'olumpaye' || /علوم پایه/.test(q.catFa || '')) ? 'basic_sciences' : 'prof',
               num: qi + 1,
               sectionId: q.sectionId || null,
               stemFa: q.stemFa || '',
@@ -187,7 +187,7 @@
       const rec = getCardRec(c.id);
       if (activeType === 'due') return rec.due === 0 || rec.due <= now;
       if (activeType === 'basic_sciences') return c.qType === 'basic_sciences';
-      if (activeType === 'authored') return c.qType === 'authored';
+      if (activeType === 'prof') return c.qType === 'prof';
       if (activeType === 'summary') return c.kind === 'summary';
       if (activeType === 'starred') return !!rec.starred;
       return true;
@@ -403,8 +403,8 @@
       ? 'Interactive GI Physiology Flashcards (Spaced Repetition)'
       : 'فلش‌کارت تعاملی فیزیولوژی دستگاه گوارش';
     modalEl.querySelector('.fc-subtitle').textContent = en
-      ? '238 Basic Sciences + 66 Authored MCQs + 16 Exam Summaries (6 Modules) • SM-2 saved locally'
-      : '۲۳۸ سؤال علوم پایه + ۶۶ سؤال تألیفی + ۱۶ کارت خلاصهٔ شب‌امتحانی (۶ مبحث) • ذخیرهٔ خودکار پیشرفت';
+      ? "66 Professor's Questions + 223 Basic Sciences MCQs + 16 Exam Summaries (6 Modules) • SM-2 saved locally"
+      : '۶۶ سؤال استاد + ۲۲۳ سؤال علوم پایه + ۱۶ کارت خلاصهٔ شب‌امتحانی (۶ مبحث) • ذخیرهٔ خودکار پیشرفت';
 
     const sel = modalEl.querySelector('#fcModSelect');
     sel.innerHTML = `<option value="all">${en ? 'All Modules (6)' : 'همهٔ مباحث (۶)'}</option>` +
@@ -415,7 +415,7 @@
       ['all', en ? 'All' : 'همه'],
       ['due', en ? 'Due Now' : 'مرور امروز'],
       ['basic_sciences', en ? 'Basic Sci' : 'علوم پایه'],
-      ['authored', en ? 'Authored' : 'تألیفی'],
+      ['prof', en ? "Professor's" : 'سؤال استاد'],
       ['summary', en ? 'Summaries' : 'خلاصه‌ها'],
       ['starred', en ? '★ Starred' : '★ نشان‌شده']
     ];
@@ -453,7 +453,7 @@
       ? `<span class="fc-badge is-sum">${en ? 'Summary' : 'خلاصهٔ شب‌امتحانی'}</span>`
       : c.qType === 'basic_sciences'
         ? `<span class="fc-badge is-bs">${en ? 'Basic Sciences' : 'علوم پایه'}</span>`
-        : `<span class="fc-badge">${en ? 'Authored MCQ' : 'سؤال تألیفی'}</span>`;
+        : `<span class="fc-badge">${en ? "Professor's Question" : 'سؤال استاد'}</span>`;
 
     const counterTxt = en ? `${cursor + 1} / ${deck.length}` : `${faNum(cursor + 1)} از ${faNum(deck.length)}`;
     const topMeta = `
@@ -544,7 +544,7 @@
     const stage = modalEl.querySelector('#fcStage');
     const en = isEnMode();
     if (!allCards.length) {
-      stage.innerHTML = `<div class="fc-loading">${en ? 'Loading 320 GI Physiology flashcards...' : 'در حال بارگذاری ۳۲۰ فلش‌کارت فیزیولوژی گوارش...'}</div>`;
+      stage.innerHTML = `<div class="fc-loading">${en ? 'Loading 305 GI Physiology flashcards...' : 'در حال بارگذاری ۳۰۵ فلش‌کارت فیزیولوژی گوارش...'}</div>`;
     }
     ensureAllModulesLoaded()
       .then(() => {

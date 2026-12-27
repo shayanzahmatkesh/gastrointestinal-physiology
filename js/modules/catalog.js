@@ -11,11 +11,11 @@ window.GI_MODULES = window.GI_MODULES || [];
     "descEn": "GI anatomy & histology, Enteric Nervous System (ENS), extrinsic innervation, slow waves & spikes, GI hormones, reflexes, and basic motility.",
     "chapterCount": 6,
     "figureCount": 44,
-    "quizCount": 107,
-    "bsQuizCount": 97,
-    "authoredQuizCount": 10,
+    "quizCount": 105,
+    "bsQuizCount": 95,
     "dataFile": "js/modules/mod01.js",
-    "__lazy": true
+    "__lazy": true,
+    "profQuizCount": 10
   },
   "mod2": {
     "id": "mod2",
@@ -27,11 +27,11 @@ window.GI_MODULES = window.GI_MODULES || [];
     "descEn": "Mastication reflex, three phases and neural control of swallowing, primary vs. secondary esophageal peristalsis, UES & LES disorders, and salivary secretion & clinical utility.",
     "chapterCount": 4,
     "figureCount": 28,
-    "quizCount": 32,
-    "bsQuizCount": 22,
-    "authoredQuizCount": 10,
+    "quizCount": 31,
+    "bsQuizCount": 21,
     "dataFile": "js/modules/mod02.js",
-    "__lazy": true
+    "__lazy": true,
+    "profQuizCount": 10
   },
   "mod3": {
     "id": "mod3",
@@ -43,11 +43,11 @@ window.GI_MODULES = window.GI_MODULES || [];
     "descEn": "Anatomical & physiological (orad/caudad) divisions, vagovagal reflex, pyloric pump & retropulsion, gastric cells, HCl & alkaline tide, three phases, mucosal barrier, peptic ulcer, H. pylori, and dumping syndrome.",
     "chapterCount": 5,
     "figureCount": 43,
-    "quizCount": 62,
-    "bsQuizCount": 52,
-    "authoredQuizCount": 10,
+    "quizCount": 56,
+    "bsQuizCount": 46,
     "dataFile": "js/modules/mod03.js",
-    "__lazy": true
+    "__lazy": true,
+    "profQuizCount": 10
   },
   "mod4": {
     "id": "mod4",
@@ -59,11 +59,11 @@ window.GI_MODULES = window.GI_MODULES || [];
     "descEn": "Small bowel anatomy, ileocecal valve, peristalsis, segmentation & MMC, paralytic ileus vs. obstruction, colonic motility & mass movements, Hirschsprung, IBD/IBS, Brunner & Lieberkühn glands, and absorptive surface.",
     "chapterCount": 5,
     "figureCount": 37,
-    "quizCount": 25,
-    "bsQuizCount": 13,
-    "authoredQuizCount": 12,
+    "quizCount": 24,
+    "bsQuizCount": 12,
     "dataFile": "js/modules/mod04.js",
-    "__lazy": true
+    "__lazy": true,
+    "profQuizCount": 12
   },
   "mod5": {
     "id": "mod5",
@@ -75,11 +75,11 @@ window.GI_MODULES = window.GI_MODULES || [];
     "descEn": "Pancreatic juice, zymogens, enterokinase & trypsin inhibitor, chyme-dependent secretion, liver functions, bile acids/salts, bilirubin metabolism, enterohepatic circulation & gallstones.",
     "chapterCount": 4,
     "figureCount": 46,
-    "quizCount": 33,
-    "bsQuizCount": 21,
-    "authoredQuizCount": 12,
+    "quizCount": 31,
+    "bsQuizCount": 19,
     "dataFile": "js/modules/mod05.js",
-    "__lazy": true
+    "__lazy": true,
+    "profQuizCount": 12
   },
   "mod6": {
     "id": "mod6",
@@ -91,10 +91,10 @@ window.GI_MODULES = window.GI_MODULES || [];
     "descEn": "Fat emulsification, colipase, micelles & chylomicrons, steatorrhea, carb digestion/transporters (SGLT1, GLUT2/4/5) & lactose intolerance, protein absorption, 9-L fluid/electrolyte balance, and B12 absorption.",
     "chapterCount": 5,
     "figureCount": 18,
-    "quizCount": 45,
-    "bsQuizCount": 33,
-    "authoredQuizCount": 12,
+    "quizCount": 42,
+    "bsQuizCount": 30,
     "dataFile": "js/modules/mod06.js",
-    "__lazy": true
+    "__lazy": true,
+    "profQuizCount": 12
   }
 });
