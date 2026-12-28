@@ -1,20 +1,56 @@
-# پورتال جامع فیزیولوژی دستگاه گوارش | Gastrointestinal Physiology Portal
+# Gastrointestinal Physiology
 
-جزوهٔ تعاملی، دوزبانه (فارسی/انگلیسی) و نسخه‌های چاپی PDF فیزیولوژی دستگاه گوارش — دانشکدهٔ پزشکی، دانشگاه علوم پزشکی سمنان.
+An interactive, bilingual (Persian/English) study portal for gastrointestinal physiology, built around the lectures of **Dr. Hossein Miladi Gorji** at Semnan University of Medical Sciences (SEMUMS), School of Medicine.
 
-- **استاد درس:** دکتر حسین میلادی گرجی (Dr. Hossein Miladi-Gorji)
-- **نویسندگان و تدوین:** شایان زحمت‌کش، علی شنائیان، طاها شاهچراغ، دلارام ناظمیان، مهسا امینی، روژین کوزه‌ساز
-- **پورتال آنلاین:** [shayanzahmatkesh.github.io/gastrointestinal-physiology](https://shayanzahmatkesh.github.io/gastrointestinal-physiology/)
-- **کانال تلگرام جزوات:** [@semums_med59jozve](https://t.me/semums_med59jozve)
+**Live site:** https://shayanzahmatkesh.github.io/gastrointestinal-physiology/
 
-## ویژگی‌های نسخهٔ جدید
-- **۶ مبحث کامل و هماهنگ دوزبانه (`mod01` تا `mod06`):** تنظیم و الکتروفیزیولوژی، جویدن/بلع/مری/بزاق، معده، رودهٔ کوچک و کولون، پانکراس و کبد و صفرا، و هضم و جذب.
-- **۲۱۶ تصویر استخراج‌شده و بهینه** (`figures/mod01..mod06/`) همراه با **عنوان و کپشن تخصصی دوزبانه (فارسی و انگلیسی)** برای تک‌تک تصاویر.
-- **۲۸۹ سؤال چهارگزینه‌ای غیرتکراری و ویراستاری‌شده با پاسخنامهٔ تشریحی:** شامل **۶۶ سؤال استاد** (پوشش کامل نمونه سؤالات دکتر حسین میلادی گرجی) + **۲۲۳ سؤال آزمون علوم پایه**.
-- **فلش‌کارت تعاملی هوشمند درون سایت (`js/flashcards.js`):** مرور **۳۰۵ کارت** (۶۶ سؤال استاد + ۲۲۳ سؤال علوم پایه + ۱۶ خلاصهٔ شب‌امتحانی) با الگوریتم تکرار فاصله‌دار (`SM-2`).
-- **۳ نسخهٔ اصلی PDF + ۶ فایل PDF مجزای قابل چاپ** (با خوشنویسی وکتور «بسم الله الرحمن الرحیم»، جلد مینیمال با ۲ کد QR وبسایت و کانال تلگرام، شماره‌صفحهٔ دایره‌ای، فهرست تک‌صفحه‌ای کلیک‌پذیر و بدون فضای خالی اضافی):
-  - `exports/gi_physiology_complete_guide_fa.pdf` — جزوهٔ کامل + ۲۸۹ سؤال استاد و علوم پایه با پاسخنامه (۱۲۱ صفحه • ۱۹٫۴ MB)
-  - `exports/gi_physiology_handout_fa.pdf` — جزوهٔ درسی کامل بدون سؤالات (۶۸ صفحه • ۱۷٫۴ MB)
-  - `exports/gi_physiology_questions_fa.pdf` — فقط بانک ۲۸۹ سؤال استاد و علوم پایه + پاسخنامه (۵۶ صفحه • ۲٫۰ MB)
-  - `exports/chapters/ch01.pdf` تا `exports/chapters/ch06.pdf` — PDF مجزای قابل چاپ برای هر مبحث (۷ تا ۱۵ صفحه)
-- **تم برفی گرم‌مسی** با کلاهک برفی روی کارت‌های مباحث، فونت خودمیزبان `Vazirmatn` (بدون CDN خارجی)، فلش‌های SVG استاندارد و تایپوگرافی خوانا روی موبایل.
+## What's inside
+
+Six modules follow the course from regulation to absorption:
+
+1. Regulation and electrophysiology of the GI tract
+2. Chewing, swallowing, esophagus, and saliva
+3. Stomach
+4. Small intestine and colon
+5. Pancreas, liver, and bile
+6. Digestion and absorption
+
+| | |
+| --- | --- |
+| Figures | 216, each with a bilingual title and caption |
+| Questions | 289 multiple-choice questions with worked answers (66 faculty questions, 223 basic-science questions) |
+| Flashcards | 305 cards with SM-2 spaced repetition, built into the site |
+| Print editions | Complete guide (121 pp.), handout without questions (68 pp.), question bank (56 pp.), plus a separate PDF for each module |
+
+Every module has the same rhythm: lesson text in Persian and English, captioned figures, comparison tables, an exam-eve summary, and a quiz whose answers explain why each wrong option is wrong — not just which one is right.
+
+## Running it locally
+
+The site is plain HTML, CSS, and JavaScript. There is no build step and no backend.
+
+```bash
+git clone https://github.com/shayanzahmatkesh/gastrointestinal-physiology.git
+cd gastrointestinal-physiology
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`. Opening `index.html` directly also works for most of the site, but a local server avoids browser restrictions on module loading.
+
+## Repository layout
+
+```
+index.html        portal shell
+css/              styles (warm copper theme, light/dark)
+js/               app logic, flashcards, module data (mod01–mod06)
+figures/          captioned figures, grouped by module
+exports/          print-ready PDFs, including exports/chapters/
+assets/           fonts (self-hosted Vazirmatn) and icons
+```
+
+## Credits
+
+- **Instructor:** Dr. Hossein Miladi Gorji
+- **Authors:** Shayan Zahmatkesh, Ali Shenayan, Taha Shahcheragh, Delaram Nazemian, Mahsa Amini, Rozhin Kouzehsaz
+- **Course notes channel:** [@semums_med59jozve](https://t.me/semums_med59jozve)
+
+Made for students. If you reuse material from here, please credit the authors and the instructor.
