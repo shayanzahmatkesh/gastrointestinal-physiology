@@ -1353,9 +1353,9 @@
             <span class="lang-fa">📝 آزمون (${qCount})</span>
             <span class="lang-en">📝 Quiz (${qCount})</span>
           </button>
-          <a href="${chPdfHref}" target="_blank" rel="noopener" class="pmod-btn pdf-ch-btn" title="دانلود و چاپ PDF مجزای این فصل">
-            <span class="lang-fa">📄 PDF / چاپ</span>
-            <span class="lang-en">📄 Print PDF</span>
+          <a href="${chPdfHref}" target="_blank" rel="noopener" download class="pmod-btn pdf-ch-btn" title="دانلود و چاپ PDF مجزای این مبحث / Download & print this module PDF">
+            <span class="lang-fa">📄 دانلود PDF / چاپ مبحث</span>
+            <span class="lang-en">📄 Module PDF / Print</span>
           </a>
         </div>
       `;

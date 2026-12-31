@@ -8,6 +8,8 @@
   <title>پورتال جامع فیزیولوژی دستگاه گوارش | GI Physiology Portal</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a4572a'/%3E%3Cpath d='M24 14v12c0 5-6 8-6 16 0 7 6 11 13 11 10 0 17-7 17-16 0-7-4-12-10-12-4 0-6 2-8 2-2 0-2-3-2-13z' fill='%23fdf8f4'/%3E%3Ccircle cx='35' cy='38' r='4' fill='%23a4572a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/font-scale.css">
+  <script src="js/font-scale.js"></script>
 <script>
     window.MathJax = {
       tex: {
@@ -116,7 +118,9 @@
           <span class="btn-label lang-fa">فلش‌کارت</span>
           <span class="btn-label lang-en">Flashcards</span>
         </button>
-        <a id="chapterPdfLink" href="exports/chapters/ch01.pdf" target="_blank" rel="noopener noreferrer" class="action-pill-btn module-only-ctrl" title="دانلود و چاپ PDF این فصل">
+        <a class="action-pill-btn games-header-btn" href="games.html" title="اتاق بازی / Games Room"><span aria-hidden="true">🎲</span><span class="btn-label lang-fa">اتاق بازی</span><span class="btn-label lang-en">Games</span></a>
+        <span class="font-scale-ctrl" role="group" aria-label="اندازهٔ قلم / Font size"><button type="button" data-font-scale="down" title="کوچک‌تر کردن قلم">A−</button><button type="button" data-font-scale="reset" title="اندازهٔ پیش‌فرض قلم"><span data-font-scale-label>۱۰۰٪</span></button><button type="button" data-font-scale="up" title="بزرگ‌تر کردن قلم">A+</button></span>
+        <a id="chapterPdfLink" href="exports/chapters/ch01.pdf" target="_blank" rel="noopener noreferrer" download class="action-pill-btn module-only-ctrl" title="دانلود و چاپ PDF این فصل">
           <span aria-hidden="true">🖨️</span>
           <span class="btn-label lang-fa">PDF / چاپ فصل</span>
           <span class="btn-label lang-en">Chapter PDF</span>
@@ -237,6 +241,14 @@
             <span class="pdf-dl-title"><span class="lang-fa">🃏 فلش‌کارت تعاملی هوشمند (۳۰۵ کارت)</span><span class="lang-en">🃏 Native Interactive Flashcards (305)</span></span>
             <span class="pdf-dl-meta"><span class="lang-fa">مرور ۶۶ سؤال استاد + ۲۲۳ سؤال علوم پایه + ۱۶ خلاصه با تکرار فاصله‌دار</span><span class="lang-en">SM-2 Spaced Repetition for all MCQs &amp; Exam Summaries</span></span>
           </button>
+          <a href="https://github.com/shayanzahmatkesh/gastrointestinal-physiology/archive/refs/heads/main.zip" class="pdf-dl-btn" title="نسخهٔ آفلاین کامل سایت (ZIP)">
+            <span class="pdf-dl-title"><span class="lang-fa">⬇️ نسخهٔ آفلاین کامل سایت (ZIP)</span><span class="lang-en">⬇️ Full Offline Site (ZIP)</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa">دانلود از گیت‌هاب؛ پس از استخراج، index.html را باز کنید — بدون اینترنت هم کار می‌کند</span><span class="lang-en">From GitHub; unzip and open index.html — works fully offline</span></span>
+          </a>
+          <a href="games.html" class="pdf-dl-btn">
+            <span class="pdf-dl-title"><span class="lang-fa">🎲 اتاق بازی</span><span class="lang-en">🎲 Games Room</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa">شطرنج، تخته نرد، منچ و مار و پله — آفلاین هم کار می‌کند</span><span class="lang-en">Chess, backgammon, Ludo &amp; snakes — works offline too</span></span>
+          </a>
         </div>
       </div>
 
@@ -344,7 +356,7 @@
               <span class="lang-en">Interactive spaced-repetition cards for this module</span>
             </span>
           </a>
-          <a id="qnavPdfCard" href="exports/chapters/ch01.pdf" target="_blank" rel="noopener" class="quick-nav-card video-card">
+          <a id="qnavPdfCard" href="exports/chapters/ch01.pdf" target="_blank" rel="noopener" download class="quick-nav-card video-card">
             <div class="qnav-top">
               <strong class="qnav-title"><span class="lang-fa">📄 دانلود PDF مبحث</span><span class="lang-en">📄 Module Print PDF</span></strong>
               <span class="qnav-badge"><span class="lang-fa">قابل چاپ A4</span><span class="lang-en">Print A4</span></span>

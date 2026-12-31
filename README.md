@@ -20,6 +20,8 @@ Six modules follow the course from regulation to absorption:
 | Figures | 216, each with a bilingual title and caption |
 | Questions | 289 multiple-choice questions with worked answers (66 faculty questions, 223 basic-science questions) |
 | Flashcards | 305 cards with SM-2 spaced repetition, built into the site |
+| Videos | 14 curated YouTube lectures, mapped to the six modules |
+| Games room | Chess, backgammon, Ludo, and snakes & ladders (`games.html`), playable offline |
 | Print editions | Complete guide (121 pp.), handout without questions (68 pp.), question bank (56 pp.), plus a separate PDF for each module |
 
 Every module has the same rhythm: lesson text in Persian and English, captioned figures, comparison tables, an exam-eve summary, and a quiz whose answers explain why each wrong option is wrong — not just which one is right.
@@ -36,12 +38,17 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`. Opening `index.html` directly also works for most of the site, but a local server avoids browser restrictions on module loading.
 
+## Offline copy (ZIP)
+
+Download the full site as a ZIP — [gastrointestinal-physiology-main.zip](https://github.com/shayanzahmatkesh/gastrointestinal-physiology/archive/refs/heads/main.zip) — unzip it anywhere and open `index.html`. The lessons, figures, flashcards, games room, and PDFs all work without internet; only the YouTube videos and MathJax CDN need a connection.
+
 ## Repository layout
 
 ```
 index.html        portal shell
 css/              styles (warm copper theme, light/dark)
-js/               app logic, flashcards, module data (mod01–mod06)
+js/               app logic, flashcards, font scaling, module data (mod01–mod06)
+games.html, games/  games room (chess, backgammon, Ludo, snakes & ladders)
 figures/          captioned figures, grouped by module
 exports/          print-ready PDFs, including exports/chapters/
 assets/           fonts (self-hosted Vazirmatn) and icons
