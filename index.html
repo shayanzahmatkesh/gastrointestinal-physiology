@@ -119,6 +119,9 @@
           <span class="btn-label lang-en">Flashcards</span>
         </button>
         <a class="action-pill-btn games-header-btn" href="games.html" title="اتاق بازی / Games Room"><span aria-hidden="true">🎲</span><span class="btn-label lang-fa">اتاق بازی</span><span class="btn-label lang-en">Games</span></a>
+        <a class="action-pill-btn" href="flashcards.html" title="فلش‌کارت / Flashcards"><span aria-hidden="true">🃏</span><span class="btn-label lang-fa">فلش‌کارت</span><span class="btn-label lang-en">Flashcards</span></a>
+        <a class="action-pill-btn" href="videos.html" title="ویدیوها / Videos"><span aria-hidden="true">🎬</span><span class="btn-label lang-fa">ویدیوها</span><span class="btn-label lang-en">Videos</span></a>
+        <a class="action-pill-btn" href="mindmap.html" title="نقشهٔ ذهنی / Mindmap"><span aria-hidden="true">🗺️</span><span class="btn-label lang-fa">نقشهٔ ذهنی</span><span class="btn-label lang-en">Mindmap</span></a>
         <span class="font-scale-ctrl" role="group" aria-label="اندازهٔ قلم / Font size"><button type="button" data-font-scale="down" title="کوچک‌تر کردن قلم">A−</button><button type="button" data-font-scale="reset" title="اندازهٔ پیش‌فرض قلم"><span data-font-scale-label>۱۰۰٪</span></button><button type="button" data-font-scale="up" title="بزرگ‌تر کردن قلم">A+</button></span>
         <a id="chapterPdfLink" href="exports/chapters/ch01.pdf" target="_blank" rel="noopener noreferrer" download class="action-pill-btn module-only-ctrl" title="دانلود و چاپ PDF این فصل">
           <span aria-hidden="true">🖨️</span>
@@ -227,28 +230,37 @@
         <div class="portal-pdf-actions">
           <a href="exports/gi_physiology_complete_guide_fa.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn is-primary">
             <span class="pdf-dl-title"><span class="lang-fa">📘 جزوهٔ کامل + بانک سؤالات و پاسخنامه</span><span class="lang-en">📘 Complete Guide + 289 MCQs</span></span>
-            <span class="pdf-dl-meta"><span class="lang-fa" id="pdfMetaComplete">۶ مبحث + ۲۱۶ شکل + ۲۸۹ سؤال • ۱۲۱ صفحه (۱۹٫۴ MB)</span><span class="lang-en" id="pdfMetaCompleteEn">6 Modules + 216 Figs + 289 MCQs • 121 pp (19.4 MB)</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa" id="pdfMetaComplete">۶ مبحث + ۲۱۶ شکل + ۲۸۹ سؤال • ۱۷۳ صفحه</span><span class="lang-en" id="pdfMetaCompleteEn">6 Modules + 216 Figs + 289 MCQs • 173 pp</span></span>
           </a>
           <a href="exports/gi_physiology_handout_fa.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn">
             <span class="pdf-dl-title"><span class="lang-fa">📖 جزوهٔ درسی کامل (بدون سؤالات)</span><span class="lang-en">📖 Lecture Handout Only (No MCQs)</span></span>
-            <span class="pdf-dl-meta"><span class="lang-fa" id="pdfMetaHandout">درسنامهٔ ۶ مبحث + ۲۱۶ شکل با عنوان و کپشن • ۶۸ صفحه (۱۷٫۴ MB)</span><span class="lang-en" id="pdfMetaHandoutEn">6 Modules + 216 Captioned Figs • 68 pp (17.4 MB)</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa" id="pdfMetaHandout">درسنامهٔ ۶ مبحث + ۲۱۶ شکل با عنوان و کپشن • ۱۲۱ صفحه</span><span class="lang-en" id="pdfMetaHandoutEn">6 Modules + 216 Captioned Figs • 121 pp</span></span>
           </a>
           <a href="exports/gi_physiology_questions_fa.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn">
             <span class="pdf-dl-title"><span class="lang-fa">📝 فقط بانک سؤالات استاد و علوم پایه + پاسخنامه</span><span class="lang-en">📝 Professor &amp; Basic Sciences Question Bank</span></span>
-            <span class="pdf-dl-meta"><span class="lang-fa" id="pdfMetaQuestions">۲۸۹ سؤال (۶۶ سؤال استاد + ۲۲۳ علوم پایه) • ۵۶ صفحه (۲٫۰ MB)</span><span class="lang-en" id="pdfMetaQuestionsEn">289 MCQs (66 Professor + 223 Basic Sci) • 56 pp (2.0 MB)</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa" id="pdfMetaQuestions">۲۸۹ سؤال (۶۶ سؤال استاد + ۲۲۳ علوم پایه) • ۶۱ صفحه</span><span class="lang-en" id="pdfMetaQuestionsEn">289 MCQs (66 Professor + 223 Basic Sci) • 61 pp</span></span>
           </a>
           <button type="button" id="openFlashcardsBtn" data-open-fc="all" class="pdf-dl-btn is-fc">
             <span class="pdf-dl-title"><span class="lang-fa">🃏 فلش‌کارت تعاملی هوشمند (۳۰۵ کارت)</span><span class="lang-en">🃏 Native Interactive Flashcards (305)</span></span>
             <span class="pdf-dl-meta"><span class="lang-fa">مرور ۶۶ سؤال استاد + ۲۲۳ سؤال علوم پایه + ۱۶ خلاصه با تکرار فاصله‌دار</span><span class="lang-en">SM-2 Spaced Repetition for all MCQs &amp; Exam Summaries</span></span>
           </button>
-          <a href="https://github.com/shayanzahmatkesh/gastrointestinal-physiology/archive/refs/heads/main.zip" class="pdf-dl-btn" title="نسخهٔ آفلاین کامل سایت (ZIP)">
+          <a href="../../releases" class="pdf-dl-btn" title="نسخهٔ آفلاین کامل سایت (ZIP)">
             <span class="pdf-dl-title"><span class="lang-fa">⬇️ نسخهٔ آفلاین کامل سایت (ZIP)</span><span class="lang-en">⬇️ Full Offline Site (ZIP)</span></span>
-            <span class="pdf-dl-meta"><span class="lang-fa">دانلود از گیت‌هاب؛ پس از استخراج، index.html را باز کنید — بدون اینترنت هم کار می‌کند</span><span class="lang-en">From GitHub; unzip and open index.html — works fully offline</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa">از بخش Releases گیت‌هاب؛ پس از استخراج، index.html را باز کنید — بدون اینترنت هم کار می‌کند</span><span class="lang-en">From GitHub Releases; unzip and open index.html — works fully offline</span></span>
           </a>
           <a href="games.html" class="pdf-dl-btn">
             <span class="pdf-dl-title"><span class="lang-fa">🎲 اتاق بازی</span><span class="lang-en">🎲 Games Room</span></span>
             <span class="pdf-dl-meta"><span class="lang-fa">شطرنج، تخته نرد، منچ و مار و پله — آفلاین هم کار می‌کند</span><span class="lang-en">Chess, backgammon, Ludo &amp; snakes — works offline too</span></span>
           </a>
+          <a href="exports/chapters/ch01.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🖨️ PDF مبحث ۱</span><span class="lang-en">🖨️ Module 1 PDF</span></span><span class="pdf-dl-meta"><span class="lang-fa">نسخهٔ چاپی مجزای مبحث ۱ با سؤالات و پاسخنامه</span><span class="lang-en">Printable module 1 PDF with Q&amp;A</span></span></a>
+          <a href="exports/chapters/ch02.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🖨️ PDF مبحث ۲</span><span class="lang-en">🖨️ Module 2 PDF</span></span><span class="pdf-dl-meta"><span class="lang-fa">نسخهٔ چاپی مجزای مبحث ۲ با سؤالات و پاسخنامه</span><span class="lang-en">Printable module 2 PDF with Q&amp;A</span></span></a>
+          <a href="exports/chapters/ch03.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🖨️ PDF مبحث ۳</span><span class="lang-en">🖨️ Module 3 PDF</span></span><span class="pdf-dl-meta"><span class="lang-fa">نسخهٔ چاپی مجزای مبحث ۳ با سؤالات و پاسخنامه</span><span class="lang-en">Printable module 3 PDF with Q&amp;A</span></span></a>
+          <a href="exports/chapters/ch04.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🖨️ PDF مبحث ۴</span><span class="lang-en">🖨️ Module 4 PDF</span></span><span class="pdf-dl-meta"><span class="lang-fa">نسخهٔ چاپی مجزای مبحث ۴ با سؤالات و پاسخنامه</span><span class="lang-en">Printable module 4 PDF with Q&amp;A</span></span></a>
+          <a href="exports/chapters/ch05.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🖨️ PDF مبحث ۵</span><span class="lang-en">🖨️ Module 5 PDF</span></span><span class="pdf-dl-meta"><span class="lang-fa">نسخهٔ چاپی مجزای مبحث ۵ با سؤالات و پاسخنامه</span><span class="lang-en">Printable module 5 PDF with Q&amp;A</span></span></a>
+          <a href="exports/chapters/ch06.pdf" target="_blank" rel="noopener noreferrer" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🖨️ PDF مبحث ۶</span><span class="lang-en">🖨️ Module 6 PDF</span></span><span class="pdf-dl-meta"><span class="lang-fa">نسخهٔ چاپی مجزای مبحث ۶ با سؤالات و پاسخنامه</span><span class="lang-en">Printable module 6 PDF with Q&amp;A</span></span></a>
+          <a href="videos.html" class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🎬 ویدیوهای آموزشی یوتیوب (۱۲ ویدیو)</span><span class="lang-en">🎬 YouTube Lectures (12 videos)</span></span><span class="pdf-dl-meta"><span class="lang-fa">به تفکیک هر شش مبحث — کانال Ninja Nerd</span><span class="lang-en">Mapped to all six modules — Ninja Nerd</span></span></a>
+          <a href="mindmap.html" class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🗺️ نقشهٔ ذهنی مباحث</span><span class="lang-en">🗺️ Module Mindmap</span></span><span class="pdf-dl-meta"><span class="lang-fa">همهٔ مباحث و بخش‌ها در یک نگاه</span><span class="lang-en">Every module and section at a glance</span></span></a>
+          
         </div>
       </div>
 
@@ -514,6 +526,7 @@
 window.PORTAL_STORAGE_PREFIX = 'gi_public_';
 window.PORTAL_MODULES = window.PORTAL_MODULES || {};</script>
   <script src="js/modules/catalog.js"></script>
+<script src="js/videos-data.js"></script>
   <script>window.GI_MODULES = window.GI_MODULES || [];</script>
   <script src="js/app.js"></script>
   <script src="js/flashcards.js"></script>

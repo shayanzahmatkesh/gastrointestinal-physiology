@@ -19,10 +19,11 @@ Six modules follow the course from regulation to absorption:
 | --- | --- |
 | Figures | 216, each with a bilingual title and caption |
 | Questions | 289 multiple-choice questions with worked answers (66 faculty questions, 223 basic-science questions) |
-| Flashcards | 305 cards with SM-2 spaced repetition, built into the site |
-| Videos | 14 curated YouTube lectures, mapped to the six modules |
+| Flashcards | 305 cards with SM-2 spaced repetition, built into the site and on `flashcards.html` |
+| Videos | 12 curated YouTube lectures (Ninja Nerd), mapped to the six modules (`videos.html`, and inside each module) |
+| Mindmap | Every module and section on one page (`mindmap.html`) |
 | Games room | Chess, backgammon, Ludo, and snakes & ladders (`games.html`), playable offline |
-| Print editions | Complete guide (121 pp.), handout without questions (68 pp.), question bank (56 pp.), plus a separate PDF for each module |
+| Print editions | Complete guide (173 pp.), handout without questions (121 pp.), question bank (61 pp.), plus a separate PDF for each module (`exports/chapters/`, 44/24/33/27/32/22 pp.) — all typeset with the SEMUMS design studio (cover, session covers, header/footer, clickable contents, bookmarks) |
 
 Every module has the same rhythm: lesson text in Persian and English, captioned figures, comparison tables, an exam-eve summary, and a quiz whose answers explain why each wrong option is wrong — not just which one is right.
 
@@ -40,12 +41,15 @@ Then open `http://localhost:8000`. Opening `index.html` directly also works for 
 
 ## Offline copy (ZIP)
 
-Download the full site as a ZIP — [gastrointestinal-physiology-main.zip](https://github.com/shayanzahmatkesh/gastrointestinal-physiology/archive/refs/heads/main.zip) — unzip it anywhere and open `index.html`. The lessons, figures, flashcards, games room, and PDFs all work without internet; only the YouTube videos and MathJax CDN need a connection.
+Grab the offline ZIP from the repository's [Releases](../../releases) page, unzip it anywhere, and open `index.html`. The lessons, figures, flashcards, games room, and PDFs all work without internet; only the YouTube videos need a connection.
 
 ## Repository layout
 
 ```
 index.html        portal shell
+flashcards.html   standalone flashcard studio (SM-2)
+videos.html       YouTube lectures by module
+mindmap.html      module/section mindmap
 css/              styles (warm copper theme, light/dark)
 js/               app logic, flashcards, font scaling, module data (mod01–mod06)
 games.html, games/  games room (chess, backgammon, Ludo, snakes & ladders)

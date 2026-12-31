@@ -458,7 +458,7 @@
             refLabelEn: q.refLabelEn || (sec ? sec.titleEn : 'Related section')
           };
         }),
-        youtubeVideos: Array.isArray(m.youtubeVideos) ? m.youtubeVideos : [],
+        youtubeVideos: (Array.isArray(m.youtubeVideos) && m.youtubeVideos.length) ? m.youtubeVideos : ((window.GI_YOUTUBE_VIDEOS || {})[String(m.number || m.order)] || []),
         loaded: true
       };
     });
@@ -1872,7 +1872,7 @@
         <div class="gallery-footer">
           <div class="gallery-info-panel">
             <div class="gallery-fig-title-row">
-              <h4 class="gallery-fig-tag">${figText(f, 'tag') || 'تصویر آموزشی'}</h4>
+              <h4 class="gallery-fig-tag"><span class="lang-fa">شکل ${faNum(figModuleNumber(chIdx, spIdx, 0))}: </span><span class="lang-en">Figure ${figModuleNumber(chIdx, spIdx, 0)}: </span>${figText(f, 'tag') || 'تصویر آموزشی'}</h4>
               
             </div>
             <div class="gallery-cap-text">${figText(f, 'caption')}${figureSourceLink(f)}</div>
@@ -3808,6 +3808,15 @@
     });
   }
 
+  function figModuleNumber(chIdx, spIdx, idx) {
+    let n = idx + 1;
+    try {
+      (currentData.chapters || []).forEach((ch, ci) => (ch.spreads || []).forEach((sp, si) => {
+        if (ci < chIdx || (ci === chIdx && si < spIdx)) n += (sp.figures || []).length;
+      }));
+    } catch (_) {}
+    return n;
+  }
   function updateGalleryBox(box, chIdx, spIdx, idx) {
     const figs = currentData.chapters[chIdx].spreads[spIdx].figures;
     const f = figs[idx];
@@ -3818,7 +3827,7 @@
     const mobCounter = $('.gallery-mob-counter', box);
     if (mobCounter) mobCounter.textContent = counterText;
     $('.gallery-media img', box).alt = figPlain(f, 'tag');
-    $('.gallery-fig-tag', box).innerHTML = figText(f, 'tag') || 'تصویر';
+    $('.gallery-fig-tag', box).innerHTML = '<span class="lang-fa">شکل ' + faNum(figModuleNumber(chIdx, spIdx, idx)) + ': </span><span class="lang-en">Figure ' + figModuleNumber(chIdx, spIdx, idx) + ': </span>' + (figText(f, 'tag') || 'تصویر');
     $('.gallery-media img', box).src = resolveFigSrc(f.src); $('.gallery-media img', box).setAttribute('data-orig-src', f.src);
     $('.gallery-media', box).dataset.openLightbox = `${chIdx},${spIdx},${idx}`;
     const zoomBtn = $('.gallery-zoom-btn', box);
