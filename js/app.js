@@ -1357,7 +1357,7 @@
             <span class="lang-fa">🃏 فلش‌کارت</span>
             <span class="lang-en">🃏 Flashcards</span>
           </button>
-          <a href="mindmap.html" class="pmod-btn mindmap-btn" title="نقشهٔ ذهنی مباحث">
+          <a href="mindmap.html?mod=${encodeURIComponent(mod.id)}" class="pmod-btn mindmap-btn" title="نقشهٔ ذهنی مباحث">
             <span class="lang-fa">🧠 مایندمپ</span>
             <span class="lang-en">🧠 Mindmap</span>
           </a>
