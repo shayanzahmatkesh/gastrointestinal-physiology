@@ -11,6 +11,20 @@
 <script src="js/font-scale.js"></script>
 </head>
 <body>
+<!-- v3 shared toolbar -->
+<style>.v3-bar{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;padding:.55rem .7rem;background:var(--surface-card,#fff);border-bottom:1.5px solid var(--border-subtle,rgba(0,0,0,.12));font-family:inherit}
+.v3-bar a,.v3-bar button{display:inline-flex;align-items:center;gap:.3rem;padding:.42rem .8rem;border-radius:999px;border:1.5px solid var(--accent-primary,#7c3aed);color:var(--accent-primary,#7c3aed);background:transparent;text-decoration:none;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.v3-bar a:hover,.v3-bar button:hover{background:var(--accent-primary,#7c3aed);color:#fff}
+.v3-snow{position:fixed;inset:0;pointer-events:none;z-index:9998;background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.6px,transparent 1.7px),radial-gradient(circle,rgba(255,255,255,.8) 1.1px,transparent 1.2px);background-size:90px 90px,55px 55px;background-position:0 0,25px 35px;animation:v3snow 9s linear infinite}
+@keyframes v3snow{to{background-position:0 90px,25px 145px}}
+html[data-theme="dark"] body{background:#14101f!important;color:#f1eefc!important}</style>
+<nav class="v3-bar" aria-label="ابزارها / Tools">
+<a href="index.html">← بازگشت / Back</a><a href="flashcards.html">🃏 فلش‌کارت</a><a href="games.html">🎲 اتاق بازی</a><a href="videos.html">🎬 ویدیوها</a><a href="mindmap.html">🧠 نقشهٔ ذهنی</a>
+<button type="button" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('v3-theme',h.dataset.theme)}catch(e){}">☾ تیره / Dark</button>
+<button type="button" onclick="var s=document.querySelector('.v3-snow');if(s)s.remove();else{var d=document.createElement('div');d.className='v3-snow';document.body.appendChild(d)}">❄️ برف / Snow</button>
+</nav>
+<script>try{var t=localStorage.getItem('v3-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
 <div class="g-wrap">
   <div class="g-top">
     <a class="g-brand" href="index.html"><span class="mark"><img class="gi-mark" src="assets/icon.svg" alt="" width="36" height="36"></span><span>پورتال فیزیولوژی دستگاه گوارش</span></a>

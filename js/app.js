@@ -1353,6 +1353,14 @@
             <span class="lang-fa">📝 آزمون (${qCount})</span>
             <span class="lang-en">📝 Quiz (${qCount})</span>
           </button>
+          <button type="button" class="pmod-btn fc-launch-btn" data-open-fc="${id}" title="مرور فلش‌کارت‌های این مبحث">
+            <span class="lang-fa">🃏 فلش‌کارت</span>
+            <span class="lang-en">🃏 Flashcards</span>
+          </button>
+          <a href="mindmap.html" class="pmod-btn mindmap-btn" title="نقشهٔ ذهنی مباحث">
+            <span class="lang-fa">🧠 مایندمپ</span>
+            <span class="lang-en">🧠 Mindmap</span>
+          </a>
           <a href="${chPdfHref}" target="_blank" rel="noopener" download class="pmod-btn pdf-ch-btn" title="دانلود و چاپ PDF مجزای این مبحث / Download & print this module PDF">
             <span class="lang-fa">📄 دانلود PDF / چاپ مبحث</span>
             <span class="lang-en">📄 Module PDF / Print</span>
@@ -1656,6 +1664,193 @@
     typesetMath(container);
   }
 
+
+  /* ===== v9 semantic inline figures: each figure goes AFTER the
+     paragraph/list-item/callout unit that actually discusses it (token
+     overlap of figure tagFa/tagEn, weight 3, + captionFa/captionEn,
+     weight 1, against the unit text; ی/ک/ZWNJ normalized, stopwords
+     removed), with its (شکل N)/(Figure N) ref INSIDE that same unit.
+     Never right after the section title or a heading, never a standalone
+     ref line, monotonic in figure order so numbering stays sequential.
+     Fallback (no token match): even spread, but only after a substantive
+     unit (paragraph/list/callout/markdown text > 80 chars). Table-only
+     spreads: figures after the table, refs inside its best-matching
+     cells. Same algorithm as the neurophysiology v9 patch, applied at
+     paragraph-unit level because these spreads' blocks are coarse. ===== */
+  var V9_STOP = {};
+  'the and for with from that this are was were has have its into than then when which while also each other more most such only over under between within about these those شکل تصویر نمودار است هستند بود باشد دارد دارند شود می‌شود نمی‌شود این آن که از در به با برای یک دو هر نیز هم یا تا بر روی زیر بین پس پیش اگر اما ولی چون زیرا بنابراین همچنین علاوه'.split(' ').forEach(function(w){V9_STOP[w]=1;});
+  function v9Norm(t){return String(t||'').replace(/<[^>]+>/g,' ').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ').toLowerCase();}
+  function v9Toks(t){
+    var s={};
+    v9Norm(t).split(/[^\p{L}\p{N}]+/u).forEach(function(w){ if(w.length>=3 && !V9_STOP[w]) s[w]=1; });
+    return s;
+  }
+  function v9Esc(v){return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  function v9FigField(f,base){return f[base+'Fa']||f[base]||'';}
+  function v9FigFieldEn(f,base){return f[base+'En']||'';}
+  function v9Units(blockEl){
+    var type=blockEl.dataset.type;
+    if(['paragraph','list','callout','markdown'].indexOf(type)<0) return [];
+    var els=[].slice.call(blockEl.querySelectorAll('li')).filter(function(el){return !el.closest('table');});
+    if(!els.length) els=[].slice.call(blockEl.querySelectorAll('p')).filter(function(el){return !el.closest('table');});
+    if(!els.length) els=[].slice.call(blockEl.querySelectorAll('div.lang-fa'));
+    var units=els.map(function(el){
+      var faHost=null, enHost=null, anchor=el;
+      if(el.classList.contains('lang-fa')){
+        faHost=el;
+        var nx=el.nextElementSibling;
+        if(nx && nx.classList.contains('lang-en')){ enHost=nx; anchor=nx; }
+      }else{
+        faHost=el.querySelector('.lang-fa');
+        enHost=el.querySelector('.lang-en');
+      }
+      // A callout is a boxed note: ref inside its unit, figure after the box.
+      if(type==='callout') anchor=blockEl;
+      var text=((faHost?faHost.textContent:'')+' '+(enHost?enHost.textContent:'')).trim() || el.textContent;
+      return {el:el, anchor:anchor, faHost:faHost, enHost:enHost, text:text, table:false};
+    });
+    if(!units.length && v9Norm(blockEl.textContent).trim().length>80){
+      units=[{el:blockEl, anchor:blockEl,
+              faHost:blockEl.querySelector('.lang-fa'), enHost:blockEl.querySelector('.lang-en'),
+              text:blockEl.textContent, table:false}];
+    }
+    return units.filter(function(u){ return v9Norm(u.text).trim().length>80; });
+  }
+  function insertInlineFigures(chIdx, spIdx, sp, blocksWrap){
+    var figs=sp.figures||[]; if(!figs.length) return;
+    var blockEls=[].slice.call(blocksWrap.children);
+    var units=[];
+    blockEls.forEach(function(b){ units=units.concat(v9Units(b)); });
+    if(!units.length){
+      // No substantive text unit (e.g. table-only spread): anchor after the
+      // last block so figures still follow real content, never the title.
+      var last=blockEls[blockEls.length-1];
+      if(!last) return;
+      units=[{el:last, anchor:last, faHost:null, enHost:null,
+              text:last.textContent, table:true, prevCell:{}}];
+    }
+    var unitToks=units.map(function(u){ return v9Toks(u.text); });
+    var assign={}, prev=0;
+    figs.forEach(function(f,fi){
+      var tagT=v9Toks(v9FigField(f,'tag')+' '+v9FigFieldEn(f,'tag'));
+      var capT=v9Toks(v9FigField(f,'caption')+' '+v9FigFieldEn(f,'caption'));
+      var best=-1, bestScore=0;
+      units.forEach(function(u,ui){
+        if(ui<prev) return;
+        var sc=0;
+        Object.keys(tagT).forEach(function(w){ if(unitToks[ui][w]) sc+=3; });
+        Object.keys(capT).forEach(function(w){ if(unitToks[ui][w]) sc+=1; });
+        sc-=ui*0.01; // slight preference for earlier relevant unit
+        if(sc>bestScore){ bestScore=sc; best=ui; }
+      });
+      var at;
+      if(best>=0 && bestScore>=3) at=best;
+      else{
+        // fallback: even spread, but only after a substantive unit
+        var subs=units.map(function(u,ui){return ui;}).filter(function(ui){return ui>=prev;});
+        at=subs.length ? subs[Math.min(subs.length-1, Math.floor((fi+1)*subs.length/(figs.length+1)))] : units.length-1;
+      }
+      (assign[at]=assign[at]||[]).push(fi);
+      prev=at;
+    });
+    var inserted=[]; // {anchor,last} so same-anchor figures keep order
+    function insertAfterAnchor(anchor,node){
+      for(var i=0;i<inserted.length;i++){
+        if(inserted[i].anchor===anchor){ inserted[i].last.after(node); inserted[i].last=node; return; }
+      }
+      anchor.after(node);
+      inserted.push({anchor:anchor,last:node});
+    }
+    function addRef(host,label,figId){
+      if(!host) return null;
+      var a=document.createElement('a');
+      a.className='fig-ref'; a.href='#'+figId; a.dataset.figTarget=figId;
+      a.textContent=label;
+      host.appendChild(document.createTextNode(' '));
+      host.appendChild(a);
+      return a;
+    }
+    function addTableRef(unit,f,num,figId){
+      // refs inside the best-matching table cells (unit order non-decreasing)
+      [['lang-fa','(شکل '+faNum(num)+')',v9FigField(f,'tag')+' '+v9FigField(f,'caption')],
+       ['lang-en','(Figure '+num+')',v9FigFieldEn(f,'tag')+' '+v9FigFieldEn(f,'caption')]].forEach(function(cfg){
+        var cells=[].slice.call(unit.el.querySelectorAll('.'+cfg[0])).filter(function(el){
+          return !el.querySelector('.'+cfg[0]) && el.textContent.trim().length>15;
+        });
+        if(!cells.length) return;
+        var toks=v9Toks(cfg[2]);
+        var start=Math.min(unit.prevCell[cfg[0]]||0, cells.length-1);
+        var bestI=start, bestS=-1;
+        cells.forEach(function(c,ci){
+          if(ci<start) return;
+          var ct=v9Toks(c.textContent), s=0;
+          Object.keys(toks).forEach(function(w){ if(ct[w]) s++; });
+          if(s>bestS){ bestS=s; bestI=ci; }
+        });
+        unit.prevCell[cfg[0]]=bestI;
+        addRef(cells[bestI],cfg[1],figId);
+      });
+    }
+    Object.keys(assign).map(Number).sort(function(a,b){return a-b;}).forEach(function(ui){
+      var unit=units[ui];
+      var figEls=[];
+      assign[ui].forEach(function(fi){
+        var f=figs[fi]; var num=figModuleNumber(chIdx,spIdx,fi);
+        var figId='fig-'+chIdx+'-'+spIdx+'-'+num;
+        if(unit.table){
+          addTableRef(unit,f,num,figId);
+        }else{
+          var faA=addRef(unit.faHost,'(شکل '+faNum(num)+')',figId);
+          var enA=addRef(unit.enHost,'(Figure '+num+')',figId);
+          // mirror the missing language beside the other ref, inline
+          if(faA && !enA){
+            var spEn=document.createElement('span'); spEn.className='lang-en';
+            faA.after(spEn); addRef(spEn,'(Figure '+num+')',figId);
+          }
+          if(enA && !faA){
+            var spFa=document.createElement('span'); spFa.className='lang-fa';
+            enA.after(spFa); addRef(spFa,'(شکل '+faNum(num)+')',figId);
+          }
+          if(!faA && !enA) addRef(unit.el,'(شکل '+faNum(num)+')',figId);
+        }
+        var fig=document.createElement('figure');
+        fig.className='topic-figure'; fig.id=figId;
+        var tagFa=v9FigField(f,'tag'),capFa=v9FigField(f,'caption');
+        var tagEn=v9FigFieldEn(f,'tag'),capEn=v9FigFieldEn(f,'caption');
+        fig.innerHTML='<div class="topic-figure-media" data-open-lightbox="'+chIdx+','+spIdx+','+fi+'" title="بزرگ‌نمایی / Zoom">'
+          +'<img src="'+v9Esc(f.src)+'" alt="'+v9Esc(tagFa||tagEn)+'" loading="lazy" decoding="async"></div>'
+          +'<figcaption class="topic-figure-caption">'
+          +'<span class="lang-fa"><strong>شکل '+faNum(num)+': '+v9Esc(tagFa)+'</strong>'+(capFa?' — '+v9Esc(capFa):'')+'</span>'
+          +(tagEn?'<span class="lang-en"><strong>Figure '+num+': '+v9Esc(tagEn)+'</strong>'+(capEn?' — '+v9Esc(capEn):'')+'</span>':'')
+          +'</figcaption>';
+        figEls.push(fig);
+      });
+      // pair consecutive figures after same unit (readable side-by-side on >=640px)
+      for(var k=0;k<figEls.length;k+=2){
+        if(k+1<figEls.length){
+          var pair=document.createElement('div'); pair.className='inline-fig-pair';
+          pair.appendChild(figEls[k]); pair.appendChild(figEls[k+1]);
+          insertAfterAnchor(unit.anchor,pair);
+        }else{
+          insertAfterAnchor(unit.anchor,figEls[k]);
+        }
+      }
+    });
+  }
+  if(!window.__v7FigRefWired){
+    window.__v7FigRefWired=true;
+    document.addEventListener('click',function(e){
+      var ref=e.target.closest && e.target.closest('.fig-ref');
+      if(!ref) return;
+      var target=document.getElementById(ref.dataset.figTarget||'');
+      if(!target) return;
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth',block:'center'});
+      target.classList.add('fig-highlight');
+      setTimeout(function(){target.classList.remove('fig-highlight');},1900);
+    });
+  }
+
   function buildSpreadElement(chIdx, spIdx, sp) {
     const art = document.createElement('article');
     art.className = 'atlas-spread' + (sp.hideHeader ? ' hide-spread-header' : '');
@@ -1692,7 +1887,7 @@
       </div>
       <div class="spread-blocks"></div>
       <div class="empty-hint">برای افزودن محتوا به این بخش از دکمه‌های زیر استفاده کنید.</div>
-      ${galFigs.length ? buildGalleryHTML(chIdx, spIdx, galFigs) : ''}
+      
       ${addBar}
     `;
 
@@ -1703,6 +1898,7 @@
 
     // Inline figures are the only copy shown, so give them the lightbox the
     // end-of-section gallery used to provide.
+    insertInlineFigures(chIdx, spIdx, sp, blocksWrap);
     blocksWrap.querySelectorAll('.topic-figure img').forEach(img => {
       const src = img.getAttribute('src') || '';
       const idx = (sp.figures || []).findIndex(f => f && f.src === src);
@@ -3992,3 +4188,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { init(); initSnowfall(); });
   else { init(); initSnowfall(); }
 })();
+
+/* v3 back button */document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-v3-back]');if(b){var g=document.getElementById('goHomeBtn');if(g)g.click();}});

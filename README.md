@@ -23,7 +23,7 @@ Six modules follow the course from regulation to absorption:
 | Videos | 12 curated YouTube lectures (Ninja Nerd), mapped to the six modules (`videos.html`, and inside each module) |
 | Mindmap | Every module and section on one page (`mindmap.html`) |
 | Games room | Chess, backgammon, Ludo, and snakes & ladders (`games.html`), playable offline |
-| Print editions | Complete guide (173 pp.), handout without questions (121 pp.), question bank (61 pp.), plus a separate PDF for each module (`exports/chapters/`, 44/24/33/27/32/22 pp.) — all typeset with the SEMUMS design studio (cover, session covers, header/footer, clickable contents, bookmarks) |
+| Print editions | Complete guide (107 pp., **without sample questions**), plus a separate PDF for each module (`exports/chapters/`, 25/17/22/19/18/16 pp., also without sample questions) — all typeset with the SEMUMS design studio (cover, session covers, header/footer, clickable contents, bookmarks) |
 
 Every module has the same rhythm: lesson text in Persian and English, captioned figures, comparison tables, an exam-eve summary, and a quiz whose answers explain why each wrong option is wrong — not just which one is right.
 
